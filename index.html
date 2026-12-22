@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FDF6EE">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Blossom Lexicon">
+  <title>Blossom Study Desk :: Studio Lexicon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FDF6EE;
+      --bg-blush: #F9DCE2;
+      --bg-butter: #FDF0D5;
+      --surface-ivory: #FFFCF8;
+      --surface-petal: #FFF5F6;
+      --surface-sage: #F1F6F1;
+      --surface-parlor: #FBE9ED;
+      --surface-archive: #FBF4EB;
+      --border-hair: #E8D5CB;
+      --border-gold: #DFC397;
+      --border-rose: #E8BFC8;
+      --border-sage: #BDD1C2;
+      --ink-primary: #54393F;
+      --ink-secondary: #8E666E;
+      --ink-muted: #AD8D93;
+      --accent-rose: #C96F7B;
+      --accent-rose-deep: #B25764;
+      --accent-sage: #6B8E76;
+      --accent-gold: #C49A52;
+      --accent-peach: #E2A382;
+      --accent-cream: #FFF8EC;
+      --tag-new-bg: #EEF4F8;
+      --tag-new-ink: #4A6A82;
+      --tag-new-bd: #C7D9E6;
+      --tag-learn-bg: #FDF3DF;
+      --tag-learn-ink: #826121;
+      --tag-learn-bd: #EAD09B;
+      --tag-mast-bg: #EBF4EC;
+      --tag-mast-ink: #3E6648;
+      --tag-mast-bd: #BDD8C1;
+      --shadow-soft: 0 8px 24px rgba(132, 86, 94, 0.08);
+      --shadow-card: 0 12px 30px rgba(132, 86, 94, 0.11);
+      --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(249, 220, 226, 0.78) 0%, rgba(249, 220, 226, 0) 40%),
+        radial-gradient(circle at 90% 14%, rgba(253, 240, 213, 0.88) 0%, rgba(253, 240, 213, 0) 44%),
+        radial-gradient(circle at 50% 92%, rgba(249, 220, 226, 0.48) 0%, rgba(249, 220, 226, 0) 48%),
+        radial-gradient(rgba(201, 165, 158, 0.22) 1px, transparent 1px);
+      background-size: auto, auto, auto, 22px 22px;
+    }
+
+    /* Delicate Pastel Pink & Cream Gingham Ribbon */
+    .gingham-ribbon {
+      width: 100%;
+      height: 15px;
+      background-color: #FFF9F2;
+      background-image:
+        linear-gradient(90deg, rgba(244, 198, 208, 0.56) 50%, transparent 50%),
+        linear-gradient(rgba(244, 198, 208, 0.56) 50%, transparent 50%);
+      background-size: 16px 16px;
+      border-bottom: 1.5px solid var(--border-gold);
+      position: relative;
+      z-index: 6;
+    }
+
+    /* Pure CSS Drifting Sakura Petals (zero emoji) */
+    #petalLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .css-petal {
+      position: absolute;
+      top: -24px;
+      width: 13px;
+      height: 9px;
+      background: linear-gradient(135deg, #FCE4E9 0%, #F2BAC7 100%);
+      border-radius: 75% 25% 75% 25% / 65% 35% 65% 35%;
+      opacity: 0.65;
+      animation: driftDown linear infinite;
+    }
+    @keyframes driftDown {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      14% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { transform: translate3d(54px, 105vh, 0) rotate(310deg); opacity: 0; }
+    }
+
+    /* Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px 110px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #FFF5F6, #FDF0D5);
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-rose-deep);
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+    }
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .topbar-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* Buttons & Pills */
+    .btn, .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-hair);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      text-decoration: none;
+    }
+    .pill-btn {
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(132, 86, 94, 0.05);
+    }
+    .btn {
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 10px rgba(132, 86, 94, 0.06);
+    }
+    .btn-sm {
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+    .btn:hover, .pill-btn:hover {
+      border-color: var(--accent-rose);
+      background: var(--surface-petal);
+    }
+    .btn:active, .pill-btn:active {
+      transform: scale(0.97);
+    }
+    .pill-btn.active {
+      background: var(--bg-blush);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose-deep);
+    }
+    .btn-primary {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFFCF8;
+      box-shadow: 0 5px 14px rgba(201, 111, 123, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--accent-rose-deep);
+      border-color: var(--accent-rose-deep);
+      color: #FFFCF8;
+    }
+    .btn-sage {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFFCF8;
+    }
+    .btn-sage:hover {
+      filter: brightness(0.94);
+      background: var(--accent-sage);
+      color: #FFFCF8;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-tab:hover {
+      background: var(--surface-petal);
+      color: var(--ink-primary);
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #F9DCE2 0%, #FDF0D5 100%);
+      color: var(--ink-primary);
+      box-shadow: inset 0 0 0 1.5px var(--border-rose);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active {
+      display: block;
+      animation: softFade 0.22s ease;
+    }
+    @keyframes softFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Washi-Tape Stationery Card Base */
+    .paper-card {
+      position: relative;
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-hair);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .washi-tape {
+      position: absolute;
+      width: 58px;
+      height: 16px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(249, 220, 226, 0.85),
+        rgba(249, 220, 226, 0.85) 5px,
+        rgba(255, 250, 240, 0.85) 5px,
+        rgba(255, 250, 240, 0.85) 10px
+      );
+      border: 1px solid rgba(223, 195, 151, 0.55);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .washi-tl { top: -8px; left: 18px; transform: rotate(-7deg); }
+    .washi-tr { top: -8px; right: 18px; transform: rotate(6deg); }
+    .washi-sage {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(189, 209, 194, 0.78),
+        rgba(189, 209, 194, 0.78) 5px,
+        rgba(255, 252, 245, 0.82) 5px,
+        rgba(255, 252, 245, 0.82) 10px
+      );
+    }
+
+    /* Tags & Stamps */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .stamp-new { background: var(--tag-new-bg); border-color: var(--tag-new-bd); color: var(--tag-new-ink); }
+    .stamp-learn { background: var(--tag-learn-bg); border-color: var(--tag-learn-bd); color: var(--tag-learn-ink); }
+    .stamp-mast { background: var(--tag-mast-bg); border-color: var(--tag-mast-bd); color: var(--tag-mast-ink); }
+    .stamp-rose { background: var(--surface-petal); border-color: var(--border-rose); color: var(--accent-rose-deep); }
+
+    /* Mobile-Safe Select & Inputs (zero SVG data URIs in CSS) */
+    .select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .select-wrap select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-rose);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 32px 9px 12px;
+      border-radius: var(--radius-md);
+      outline: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .select-arrow {
+      position: absolute;
+      right: 11px;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-rose);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      outline: none;
+    }
+    .select-wrap select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(249, 220, 226, 0.7);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 100%;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+      flex: 1 1 240px;
+    }
+
+    /* ==========================================================================
+       TAB 1: STUDY DESK
+       ========================================================================== */
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .desk-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cat-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(145deg, #FFFCF8 0%, #FFF4F6 60%, #FDF3DF 100%);
+    }
+    .cat-frame {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      background: radial-gradient(circle, #FFF8EC 0%, #FCE5EA 100%);
+      border: 1.5px solid var(--border-rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sticky-note {
+      background: #FFF9E6;
+      border: 1.5px solid #EBD49E;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      margin-top: 8px;
+      box-shadow: 2px 3px 0 rgba(196, 154, 82, 0.14);
+      font-family: var(--font-sans);
+    }
+
+    /* Interactive Tea / Coffee Cup + Stacked Books Row */
+    .desk-props-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .cup-widget {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .cup-widget:hover { transform: translateY(-2px); }
+    .steam-ascii {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      line-height: 1.1;
+      height: 28px;
+      animation: steamFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes steamFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Colorful Pastel Book Stack */
+    .book-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .book-spine {
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(84, 57, 63, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      box-shadow: 0 2px 0 rgba(84, 57, 63, 0.08);
+      transition: transform 0.15s ease;
+      cursor: pointer;
+    }
+    .book-spine:hover { transform: translateX(4px); }
+    .spine-rose { background: #F9DCE2; width: 96%; margin: 0 auto; }
+    .spine-sage { background: #DFECE1; width: 100%; }
+    .spine-butter { background: #FDF0D5; width: 92%; margin: 0 auto; }
+    .spine-lav { background: #EAE2F0; width: 98%; margin: 0 auto; }
+
+    /* Pastel iPod Classic Music & Ambience Player */
+    .ipod-body {
+      background: linear-gradient(165deg, #FCE4E9 0%, #F4C8D2 100%);
+      border: 2px solid #DDA8B5;
+      border-radius: 28px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 14px 28px rgba(132, 86, 94, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .ipod-lcd {
+      width: 100%;
+      background: #F4F7EC;
+      border: 3px solid #D8C5C8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      color: #465445;
+      box-shadow: inset 0 2px 8px rgba(84, 57, 63, 0.12);
+    }
+    .ipod-lcd-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      font-weight: 700;
+      border-bottom: 1px dashed #B8C4B4;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .ipod-track-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #364535;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ipod-eq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.74rem;
+    }
+    .ipod-wheel {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: #FFFCF8;
+      border: 2px solid #E2C6CC;
+      box-shadow: inset 0 3px 8px rgba(132, 86, 94, 0.08), 0 4px 12px rgba(132, 86, 94, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-btn {
+      position: absolute;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    .wheel-btn:hover { color: var(--accent-rose-deep); }
+    .wheel-btn:active { transform: scale(0.9); }
+    .wheel-top { top: 6px; left: 50%; transform: translateX(-50%); }
+    .wheel-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .wheel-left { left: 6px; top: 50%; transform: translateY(-50%); }
+    .wheel-right { right: 6px; top: 50%; transform: translateY(-50%); }
+    .wheel-center {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FBE4E9, #F5CDD6);
+      border: 1.5px solid #DBA8B4;
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(132, 86, 94, 0.14);
+    }
+    .wheel-center:active { transform: scale(0.94); }
+
+    /* Index Tabs (Quick Launchers) */
+    .index-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .index-tab-btn {
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-gold);
+      border-top: 5px solid var(--accent-rose);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.14s ease, background-color 0.16s ease;
+    }
+    .index-tab-btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-petal);
+    }
+    .index-tab-btn.sage-top { border-top-color: var(--accent-sage); }
+    .index-tab-btn.gold-top { border-top-color: var(--accent-gold); }
+    .index-tab-btn.peach-top { border-top-color: var(--accent-peach); }
+
+    /* Tea-Time Pomodoro Strip */
+    .pomodoro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFF9EE;
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 13px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ==========================================================================
+       TAB 2: CLASS DOJO (JAPANESE SAMURAI & MONK TRAINING GROUNDS)
+       ========================================================================== */
+    .dojo-banner {
+      background: linear-gradient(145deg, #F1F6F1 0%, #FFFCF8 60%, #FBECEE 100%);
+      border: 1.5px solid var(--border-sage);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      position: relative;
+      background-image:
+        linear-gradient(90deg, rgba(189, 209, 194, 0.25) 1px, transparent 1px),
+        linear-gradient(rgba(189, 209, 194, 0.25) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .dojo-ema-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ema-plaque {
+      background: #FFF8EC;
+      border: 1.5px solid #DEC292;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 3px 0 rgba(196, 154, 82, 0.16);
+    }
+    .ema-val {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .ema-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+    }
+    /* Hanging Calligraphy Scroll */
+    .dojo-scroll {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #FFFDF8;
+      border: 2px solid var(--border-sage);
+      border-top: 12px solid #8BA893;
+      border-bottom: 12px solid #8BA893;
+      border-radius: 12px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .dojo-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .choice-btn {
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-sage);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-sage);
+      border-color: var(--accent-sage);
+    }
+    .choice-btn.correct { background: var(--tag-mast-bg); border-color: var(--accent-sage); color: var(--tag-mast-ink); }
+    .choice-btn.wrong { background: #FCEAEA; border-color: #DCA8A8; color: #8A3F47; }
+
+    /* ==========================================================================
+       TAB 3: FLASHCARDS (PASTEL PLAYING CARDS & TEA BEAN WAGER LOUNGE)
+       ========================================================================== */
+    .parlor-table {
+      background: linear-gradient(155deg, #FCEBEF 0%, #F7DDE3 100%);
+      border: 2px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 18px 16px 22px;
+      box-shadow: inset 0 2px 18px rgba(178, 87, 100, 0.08), var(--shadow-soft);
+    }
+    .parlor-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 252, 248, 0.88);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .wager-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .lucky-hand {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+    .lucky-hand.open { display: grid; }
+    .mini-draw-card {
+      background: linear-gradient(145deg, #FFFDF9 0%, #FDF0D5 100%);
+      border: 2px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 20px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(132, 86, 94, 0.14);
+      font-family: var(--font-mono);
+      color: var(--accent-rose-deep);
+      font-weight: 700;
+      transition: transform 0.16s ease;
+    }
+    .mini-draw-card:hover { transform: translateY(-6px) rotate(-1deg); }
+
+    /* Illustrated Playing Card (Clean Stationary Switch) */
+    .fc-stage {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .playing-card {
+      background: var(--surface-ivory);
+      border: 2px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 14px 28px rgba(132, 86, 94, 0.14);
+      margin-bottom: 14px;
+    }
+    .playing-card-inner {
+      border: 1.5px solid var(--border-rose);
+      border-radius: 15px;
+      padding: 18px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, #FFFCF8 0%, #FFF7F4 100%);
+    }
+    .card-face { display: none; flex-direction: column; justify-content: space-between; min-height: 254px; gap: 12px; }
+    .card-face.active { display: flex; animation: softFade 0.2s ease; }
+    .suit-corner {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-rose-deep);
+    }
+    .fc-term-big {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3.4vw, 2.05rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .prompt-box {
+      background: var(--surface-petal);
+      border: 1.5px solid var(--border-rose);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .prompt-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-rose-deep);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .prompt-box-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    /* STATIONARY Rating & Note Panel (COMPLETELY OUTSIDE THE CARD) */
+    .fc-action-panel {
+      display: none;
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 12px;
+    }
+    .fc-action-panel.visible { display: block; animation: softFade 0.2s ease; }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .rate-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 11px 6px;
+      border-radius: 13px;
+      border: 1.5px solid transparent;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .rate-btn:active { transform: scale(0.97); }
+    .rate-btn.again { background: #FCEAEA; border-color: #E3B5B5; color: #8A3F47; }
+    .rate-btn.hard  { background: #FBE7EB; border-color: #E6C1C8; color: #5E3A42; }
+    .rate-btn.good  { background: #FDF3DF; border-color: #E9CFA0; color: #7C5B1D; }
+    .rate-btn.easy  { background: #EBF4EC; border-color: #BBD8BF; color: #365E40; }
+
+    /* ==========================================================================
+       TAB 4: FULL LEXICON (HUGE OLD COZY GRAND LIBRARY)
+       ========================================================================== */
+    .library-banner {
+      background: linear-gradient(145deg, #FBF4EB 0%, #FFFCF8 65%, #F8E8EB 100%);
+      border: 2px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: inset 0 0 0 4px rgba(255, 252, 248, 0.8), var(--shadow-soft);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .shelf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F4E9DC;
+      border: 1.5px solid var(--border-gold);
+      border-left: 6px solid #B58B58;
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin: 18px 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .archive-card {
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: inset 0 0 0 3px #FFFDF8, var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(84, 57, 63, 0.34);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface-ivory);
+      border: 2px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-card);
+    }
+    .form-field { margin-bottom: 12px; }
+    .form-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--ink-primary);
+      color: #FFFCF8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(84, 57, 63, 0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .desk-grid { grid-template-columns: 1fr; }
+      .index-tabs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .desk-props-grid, .index-tabs-grid, .dojo-choices { grid-template-columns: 1fr; }
+      .dojo-ema-row, .rate-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-hero { flex-direction: column; text-align: center; }
+      .lucky-hand { grid-template-columns: 1fr; }
+      .toolbar-group { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gingham-ribbon"></div>
+  <div id="petalLayer"><div class="css-petal" style="left: 62.7883vw; animation-duration: 12.5358s; animation-delay: -2.80215s; transform: scale(1.15499);"></div><div class="css-petal" style="left: 50.2266vw; animation-duration: 16.7988s; animation-delay: -3.70182s; transform: scale(1.24671);"></div><div class="css-petal" style="left: 8.49957vw; animation-duration: 16.7507s; animation-delay: -6.49966s; transform: scale(0.692416);"></div><div class="css-petal" style="left: 94.8966vw; animation-duration: 12.2212s; animation-delay: -13.3775s; transform: scale(1.23808);"></div><div class="css-petal" style="left: 91.8542vw; animation-duration: 13.7569s; animation-delay: -1.25255s; transform: scale(0.792755);"></div><div class="css-petal" style="left: 13.0033vw; animation-duration: 15.0232s; animation-delay: -10.0889s; transform: scale(0.658416);"></div><div class="css-petal" style="left: 72.9608vw; animation-duration: 13.6551s; animation-delay: -12.5588s; transform: scale(0.927087);"></div><div class="css-petal" style="left: 12.7632vw; animation-duration: 12.5741s; animation-delay: -5.0471s; transform: scale(0.802773);"></div><div class="css-petal" style="left: 49.4404vw; animation-duration: 10.1745s; animation-delay: -6.5909s; transform: scale(0.848225);"></div><div class="css-petal" style="left: 81.3195vw; animation-duration: 15.1419s; animation-delay: -8.20062s; transform: scale(0.943579);"></div><div class="css-petal" style="left: 12.2572vw; animation-duration: 17.1553s; animation-delay: -1.88314s; transform: scale(0.990019);"></div><div class="css-petal" style="left: 98.0113vw; animation-duration: 14.4216s; animation-delay: -7.83548s; transform: scale(1.02851);"></div><div class="css-petal" style="left: 69.8429vw; animation-duration: 13.2928s; animation-delay: -3.86205s; transform: scale(0.774081);"></div><div class="css-petal" style="left: 62.2698vw; animation-duration: 13.0859s; animation-delay: -5.03421s; transform: scale(0.767266);"></div><div class="css-petal" style="left: 83.8946vw; animation-duration: 15.6865s; animation-delay: -6.76895s; transform: scale(1.02272);"></div><div class="css-petal" style="left: 34.7962vw; animation-duration: 17.9249s; animation-delay: -11.1466s; transform: scale(1.10259);"></div></div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">(=^.^=)</div>
+        <div>
+          <h1>Blossom Study Desk</h1>
+          <div class="brand-sub">Studio Lexicon :: Game Dev &amp; AI Director</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <button class="pill-btn active" id="petalBtn" onclick="togglePetals()">[*] Petals</button>
+        <button class="pill-btn" onclick="openModal('installModal')">[i] Install App</button>
+        <button class="pill-btn" onclick="openModal('exportModal')">[::] Export MD</button>
+      </div>
+    </header>
+
+    <!-- 4 THEMED TABS -->
+    <nav class="nav-tabs" aria-label="Study Rooms">
+      <button class="nav-tab active" data-view="desk" onclick="switchView('desk')">[~] Desk</button>
+      <button class="nav-tab" data-view="dojo" onclick="switchView('dojo')">[+] Dojo</button>
+      <button class="nav-tab" data-view="cards" onclick="switchView('cards')">&lt;3 Cards</button>
+      <button class="nav-tab" data-view="library" onclick="switchView('library')">[::] Library</button>
+    </nav>
+
+    <!-- ======================================================================
+         TAB 1: STUDY DESK
+         ====================================================================== -->
+    <section id="view-desk" class="view active">
+      <div class="desk-grid">
+        <div class="desk-left">
+          <!-- Study Cat Companion -->
+          <div class="paper-card cat-hero">
+            <div class="washi-tape washi-tl"></div>
+            <div class="cat-frame">
+              <svg width="96" height="96" viewBox="0 0 120 120" fill="none" aria-label="Study Cat">
+                <path d="M24 58C24 34 40 20 60 20C80 20 96 34 96 58" stroke="#C96F7B" stroke-width="5" stroke-linecap="round"></path>
+                <rect x="16" y="48" width="12" height="24" rx="6" fill="#F9DCE2" stroke="#54393F" stroke-width="2.5"></rect>
+                <rect x="92" y="48" width="12" height="24" rx="6" fill="#F9DCE2" stroke="#54393F" stroke-width="2.5"></rect>
+                <path d="M35 45L29 25L47 35C51 33.8 55.4 33.2 60 33.2C64.6 33.2 69 33.8 73 35L91 25L85 45C90 50.5 92 57.5 92 64.5C92 81 78 92 60 92C42 92 28 81 28 64.5C28 57.5 30 50.5 35 45Z" fill="#FFFCF8" stroke="#54393F" stroke-width="2.8" stroke-linejoin="round"></path>
+                <path d="M54 34V42M60 33.5V43M66 34V42" stroke="#D9B7A0" stroke-width="2.6" stroke-linecap="round"></path>
+                <path d="M42 58C45 54.5 49.5 54.5 52.5 58" stroke="#54393F" stroke-width="2.8" stroke-linecap="round"></path>
+                <path d="M67.5 58C70.5 54.5 75 54.5 78 58" stroke="#54393F" stroke-width="2.8" stroke-linecap="round"></path>
+                <ellipse cx="39" cy="65" rx="6.5" ry="4" fill="#F5BAC6"></ellipse>
+                <ellipse cx="81" cy="65" rx="6.5" ry="4" fill="#F5BAC6"></ellipse>
+                <path d="M57.5 62.5L60 65.5L62.5 62.5Z" fill="#C96F7B"></path>
+                <path d="M55 68.5C57 70.5 59 70.5 60 68.5C61 70.5 63 70.5 65 68.5" stroke="#54393F" stroke-width="2.2" stroke-linecap="round"></path>
+                <path d="M44 89H76L73 103C72 106 68 108 60 108C52 108 48 106 47 103L44 89Z" fill="#FDF0D5" stroke="#54393F" stroke-width="2.4" stroke-linejoin="round"></path>
+                <path d="M76 92C81 92 82 99 75 100" stroke="#54393F" stroke-width="2.4" stroke-linecap="round"></path>
+                <ellipse cx="60" cy="89" rx="15" ry="3.5" fill="#EDA2B0"></ellipse>
+              </svg>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;">Good study hours, Creative Director</div>
+              <div class="sticky-note" id="catSpeech">(=^･ω･^=) welcome back! Sip some tea and pick a study tab below.</div>
+            </div>
+          </div>
+
+          <!-- Interactive Tea Cup + Stacked Study Books -->
+          <div class="desk-props-grid">
+            <div class="paper-card cup-widget" onclick="sipTea()">
+              <div class="steam-ascii" id="teaSteam" style="opacity: 1;">( (   )<br>)   (</div>
+              <svg width="76" height="58" viewBox="0 0 80 60" fill="none" aria-label="Tea Cup">
+                <path d="M12 16H58L53 45C51 50 45 53 35 53C25 53 19 50 17 45L12 16Z" fill="#FFFCF8" stroke="#54393F" stroke-width="2.6" stroke-linejoin="round"></path>
+                <path d="M58 22C68 22 69 38 55 39" stroke="#54393F" stroke-width="2.6" stroke-linecap="round"></path>
+                <ellipse id="teaSurface" cx="35" cy="18" rx="20" ry="4.5" fill="#E69AA8"></ellipse>
+                <rect x="8" y="52" width="54" height="5" rx="2.5" fill="#DFC397" stroke="#54393F" stroke-width="1.6"></rect>
+              </svg>
+              <div style="font-weight:700;font-size:0.9rem;">Strawberry Tea Cup</div>
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-secondary);" id="teaStatus">Cups today: 0 :: Tap to sip</div>
+            </div>
+
+            <div class="paper-card">
+              <div class="washi-tape washi-tr washi-sage"></div>
+              <div style="font-family:var(--font-serif);font-weight:700;font-size:0.98rem;margin-bottom:4px;">Study Book Stack</div>
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-secondary);" id="deskMiniStats">Goal: 0/15 :: Streak: 0d</div>
+              <div class="book-stack">
+                <div class="book-spine spine-rose" onclick="launchDeck('daily')"><span>Daily Mix</span><span id="stackDue">0 due</span></div>
+                <div class="book-spine spine-sage" onclick="switchView('library')"><span>Mastered</span><span id="stackMastered">0</span></div>
+                <div class="book-spine spine-butter" onclick="switchView('dojo')"><span>Dojo Ki</span><span id="stackKi">0 ki</span></div>
+                <div class="book-spine spine-lav" onclick="switchView('cards')"><span>Tea Beans</span><span id="stackBeans">100</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASTEL IPOD CLASSIC MUSIC & AMBIENCE PLAYER -->
+        <div class="ipod-body" aria-label="Pastel iPod Classic Player">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:#8E5A67;letter-spacing:0.1em;">PASTEL :: STUDY POD</div>
+          <div class="ipod-lcd">
+            <div class="ipod-lcd-top">
+              <span id="ipodStateLabel">PAUSED</span>
+              <span id="ipodTrackIndex">1 / 4</span>
+            </div>
+            <div class="ipod-track-title" id="ipodTrackTitle">Soft Sakura Rain</div>
+            <div class="ipod-eq-row">
+              <span id="ipodEq">_ _ _ _ _</span>
+              <span id="ipodVol">VOL 70%</span>
+            </div>
+          </div>
+          <div class="ipod-wheel">
+            <button class="wheel-btn wheel-top" onclick="ipodCycleVol()" title="Volume">VOL+</button>
+            <button class="wheel-btn wheel-left" onclick="ipodPrev()" title="Previous">&lt;&lt;</button>
+            <button class="wheel-btn wheel-right" onclick="ipodNext()" title="Next">&gt;&gt;</button>
+            <button class="wheel-btn wheel-bottom" onclick="ipodTogglePlay()" title="Play/Pause">|| / &gt;</button>
+            <button class="wheel-center" onclick="ipodTogglePlay()">PLAY</button>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:#8E5A67;text-align:center;">click wheel :: Web Audio lo-fi</div>
+        </div>
+      </div>
+
+      <!-- 4 PAPER INDEX TAB LAUNCHERS -->
+      <div class="index-tabs-grid">
+        <button class="index-tab-btn" onclick="launchDeck('daily')">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-rose-deep);font-weight:700;">[ 01 :: MIX ]</div>
+          <div style="font-weight:700;font-size:0.96rem;margin-top:3px;">Daily Mix</div>
+          <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Due cards + fresh study terms.</div>
+        </button>
+        <button class="index-tab-btn sage-top" onclick="launchDeck('ai_engine')">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-sage);font-weight:700;">[ 02 :: NEW ]</div>
+          <div style="font-weight:700;font-size:0.96rem;margin-top:3px;">New AI Terms</div>
+          <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Ch 12–14: Agents, Roblox &amp; Verification.</div>
+        </button>
+        <button class="index-tab-btn gold-top" onclick="switchView('dojo')">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:#9A742F;font-weight:700;">[ 03 :: KI ]</div>
+          <div style="font-weight:700;font-size:0.96rem;margin-top:3px;">Enter Dojo</div>
+          <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Scroll cloze &amp; precision typing drills.</div>
+        </button>
+        <button class="index-tab-btn peach-top" onclick="launchDeck('starred')">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:#A86646;font-weight:700;">[ 04 :: * ]</div>
+          <div style="font-weight:700;font-size:0.96rem;margin-top:3px;">Starred Notes</div>
+          <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Your pinned high-priority terms.</div>
+        </button>
+      </div>
+
+      <!-- COZY TEA-TIME POMODORO TIMER -->
+      <div class="pomodoro-bar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--ink-secondary);">TEA TIMER ::</span>
+          <span style="font-family:var(--font-mono);font-size:1.25rem;font-weight:700;color:var(--accent-rose-deep);" id="pomoDisplay">15:00</span>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="pill-btn" onclick="setPomoMinutes(5)">5 min</button>
+          <button class="pill-btn active" onclick="setPomoMinutes(15)">15 min</button>
+          <button class="pill-btn" onclick="setPomoMinutes(25)">25 min</button>
+          <button class="btn btn-sm btn-primary" id="pomoToggleBtn" onclick="togglePomo()">Start</button>
+          <button class="btn btn-sm" onclick="resetPomo()">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: CLASS DOJO (JAPANESE SAMURAI & MONK TRAINING GROUNDS)
+         ====================================================================== -->
+    <section id="view-dojo" class="view">
+      <div class="dojo-banner">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent-sage);">KYOTO BAMBOO TEMPLE :: TRAINING GROUNDS</div>
+            <h2 style="font-family:var(--font-serif);font-size:1.35rem;">Rank: <span id="dojoRankName">Wanderer</span></h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-sage" onclick="ringMeditationBell()">[~] Meditation Bell</button>
+            <button class="pill-btn active" id="dojoModeCloze" onclick="setDojoMode('cloze')">Scroll of Recall (Cloze)</button>
+            <button class="pill-btn" id="dojoModeType" onclick="setDojoMode('type')">Blade of Precision (Type-It)</button>
+          </div>
+        </div>
+        <div class="dojo-ema-row">
+          <div class="ema-plaque"><div class="ema-val" id="emaKi">0</div><div class="ema-lbl">Focus Ki</div></div>
+          <div class="ema-plaque"><div class="ema-val" id="emaStreak">0</div><div class="ema-lbl">Strike Streak</div></div>
+          <div class="ema-plaque"><div class="ema-val" id="emaHits">0</div><div class="ema-lbl">Clean Strikes</div></div>
+          <div class="ema-plaque"><div class="ema-val" id="emaAcc">100%</div><div class="ema-lbl">Accuracy</div></div>
+        </div>
+      </div>
+
+      <div class="dojo-scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <span class="stamp stamp-mast" id="dojoCatStamp">SHELF I</span>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-secondary);" id="dojoModeLabel">Scroll of Recall :: Fill in the blank</span>
+        </div>
+
+        <p style="font-size:0.95rem;color:var(--ink-secondary);margin-bottom:12px;" id="dojoMeaning"></p>
+
+        <div class="prompt-box">
+          <div class="prompt-box-head"><span>Calligraphy Prompt</span></div>
+          <div class="prompt-box-text" id="dojoPromptText"></div>
+        </div>
+
+        <div class="dojo-choices" id="dojoChoices"></div>
+
+        <div id="dojoTypeWrap" style="display:none;margin-top:14px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="dojoTypeInput" style="flex:1 1 200px;" placeholder="Type the exact studio term..." onkeydown="if(event.key==='Enter') checkDojoTyped()">
+            <button class="btn btn-sage" onclick="checkDojoTyped()">Strike!</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="showDojoHint()">[?] Hint</button>
+            <button class="btn btn-sm" onclick="revealDojoAnswer()">Reveal Scroll</button>
+          </div>
+          <div id="dojoHintBox" style="display:none;margin-top:9px;"><span class="stamp stamp-learn" id="dojoHintText"></span></div>
+        </div>
+
+        <div id="dojoFeedback" style="display:none;margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px solid transparent;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: FLASHCARDS (PLAYING CARDS & TEA BEAN WAGER LOUNGE)
+         ====================================================================== -->
+    <section id="view-cards" class="view">
+      <div class="parlor-table">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="select-wrap" style="flex:2 1 180px;">
+              <select id="fcFilterSelect" aria-label="Select Deck" onchange="buildFlashcardSession()"><option value="daily">Daily Mix (Due + Fresh)</option><option value="all">All 14 Shelves</option><option value="ai_engine">New AI &amp; Engine (Ch 12-14)</option><option value="starred">[*] Starred Cheat Sheet</option><option value="cat-1">Shelf I: Leading the Team &amp; Talking to AI</option><option value="cat-2">Shelf II: Game Design, Storyboards &amp; World Building</option><option value="cat-3">Shelf III: How the AI Team &amp; Project Work Behind the Scenes</option><option value="cat-4">Shelf IV: Combat Design &amp; Prototyping</option><option value="cat-5">Shelf V: World Building, Map Pipelines &amp; Parallel Production</option><option value="cat-6">Shelf VI: Modeling, Art &amp; 3D World Pipeline</option><option value="cat-7">Shelf VII: Testing Worlds, Admin Panels &amp; Release Pipeline</option><option value="cat-8">Shelf VIII: Companions, Leadership &amp; Co-Op Systems</option><option value="cat-9">Shelf IX: World Architecture, Mount Travel &amp; Endgame</option><option value="cat-10">Shelf X: Elements, Progression &amp; Build Economy</option><option value="cat-11">Shelf XI: Story, Cutscenes &amp; Questline Design</option><option value="cat-12">Shelf XII: AI Agent Engineering &amp; Token Efficiency</option><option value="cat-13">Shelf XIII: Roblox, Luau &amp; Technical Architecture</option><option value="cat-14">Shelf XIV: Game Feel &amp; Verification</option></select>
+              <span class="select-arrow">v</span>
+            </div>
+            <div class="select-wrap" style="flex:1 1 110px;max-width:138px;">
+              <select id="fcSizeSelect" aria-label="Card Count" onchange="buildFlashcardSession()">
+                <option value="10">10 Cards</option>
+                <option value="15" selected="">15 Cards</option>
+                <option value="25">25 Cards</option>
+                <option value="all">All Cards</option>
+              </select>
+              <span class="select-arrow">v</span>
+            </div>
+          </div>
+          <div class="toolbar-group" style="justify-content:flex-end;flex:0 1 auto;">
+            <button class="btn btn-sm" id="fcDirBtn" onclick="toggleRecallDir()">Term -&gt; Meaning</button>
+            <button class="btn btn-sm" onclick="buildFlashcardSession()">Shuffle</button>
+            <button class="btn btn-sm btn-primary" onclick="dealLuckyHand()">[ Deal 3-Card Hand ]</button>
+          </div>
+        </div>
+
+        <!-- Tea Beans Bankroll & Confidence Wager -->
+        <div class="parlor-hud">
+          <div style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:var(--ink-primary);">
+            TEA BEANS: <span id="teaBeansVal" style="color:var(--accent-rose-deep);">100</span>
+            <span style="margin-left:10px;color:var(--accent-sage);" id="beanMultLabel">x1.0</span>
+          </div>
+          <div class="wager-row" id="wagerButtons">
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-secondary);margin-right:4px;">WAGER:</span>
+            <button class="pill-btn active" data-wager="0" onclick="setWager(0)">Chill: 0</button>
+            <button class="pill-btn" data-wager="5" onclick="setWager(5)">Safe: 5</button>
+            <button class="pill-btn" data-wager="15" onclick="setWager(15)">Bold: 15</button>
+            <button class="pill-btn" data-wager="30" onclick="setWager(30)">All-In: 30</button>
+          </div>
+        </div>
+
+        <!-- Daily 3-Card Lucky Draw -->
+        <div class="lucky-hand" id="luckyHand">
+          <div class="mini-draw-card" onclick="pickLuckyCard(0)">&lt;3 :: MYSTERY I<br><span style="font-size:0.7rem;color:var(--ink-secondary);">tap to draw</span></div>
+          <div class="mini-draw-card" onclick="pickLuckyCard(1)">&lt;&gt; :: MYSTERY II<br><span style="font-size:0.7rem;color:var(--ink-secondary);">tap to draw</span></div>
+          <div class="mini-draw-card" onclick="pickLuckyCard(2)">* :: MYSTERY III<br><span style="font-size:0.7rem;color:var(--ink-secondary);">tap to draw</span></div>
+        </div>
+
+        <!-- Playing Card Stage -->
+        <div class="fc-stage">
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-secondary);margin-bottom:8px;padding:0 4px;">
+            <span id="fcCounter">Card 1 of 15</span>
+            <span id="fcSessionStats">Reviewed: 0 :: Again: 0</span>
+          </div>
+
+          <div class="playing-card">
+            <div class="playing-card-inner">
+              <!-- FRONT FACE -->
+              <div class="card-face card-face-front active" id="fcFrontFace" onclick="revealCardBack()" style="cursor:pointer;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="suit-corner" id="fcSuitTop">&lt;3 :: I</span>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="stamp stamp-new" id="fcFrontMastery">NEW</span>
+                    <button class="pill-btn" id="fcFrontStarBtn" onclick="event.stopPropagation(); toggleCurrentStar()">[*] Star</button>
+                  </div>
+                </div>
+
+                <div style="text-align:center;margin:auto 0;padding:16px 6px;">
+                  <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);margin-bottom:10px;text-transform:uppercase;" id="fcFrontHintLabel">
+                    Recall the meaning &amp; prompt
+                  </div>
+                  <div class="fc-term-big" id="fcFrontTerm">Term</div>
+                  <div id="fcReverseClue" style="display:none;font-size:0.98rem;color:var(--ink-primary);max-width:50ch;margin:0 auto;"></div>
+                  <div id="fcHintWrap" style="display:none;margin-top:12px;">
+                    <span class="stamp stamp-learn" id="fcHintText" style="white-space:normal;"></span>
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" onclick="event.stopPropagation(); showFlashcardHint()">[?] Hint</button>
+                  <button class="btn btn-primary" onclick="event.stopPropagation(); revealCardBack()">[ Flip Card ]</button>
+                </div>
+              </div>
+
+              <!-- BACK FACE (NO blanket click-to-flip handler) -->
+              <div class="card-face" id="fcBackFace">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="suit-corner" id="fcSuitBack">&lt;3 :: I</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="pill-btn" id="fcBackStarBtn" onclick="event.stopPropagation(); toggleCurrentStar()">[*] Star</button>
+                    <button class="pill-btn" onclick="event.stopPropagation(); showCardFront()">[ Flip to Front ]</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin-bottom:8px;" id="fcBackTerm">Term</h2>
+                  <p style="font-size:0.94rem;color:var(--ink-primary);margin-bottom:10px;" id="fcBackMeaning">Meaning</p>
+                  <div class="prompt-box">
+                    <div class="prompt-box-head">
+                      <span>How to Use in a Prompt</span>
+                      <button class="btn btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="event.stopPropagation(); copyCurrentPrompt()">[ Copy ]</button>
+                    </div>
+                    <div class="prompt-box-text" id="fcBackPrompt">"Prompt"</div>
+                  </div>
+                </div>
+
+                <div style="text-align:right;" class="suit-corner" id="fcSuitBottom">I :: &lt;3</div>
+              </div>
+
+              <!-- SESSION COMPLETE -->
+              <div class="card-face" id="fcCompleteFace" style="text-align:center;justify-content:center;align-items:center;">
+                <div style="font-family:var(--font-mono);font-size:1.3rem;color:var(--accent-rose-deep);">(づ｡◕‿‿◕｡)づ</div>
+                <h2 style="font-family:var(--font-serif);font-size:1.45rem;">Round Complete!</h2>
+                <p style="font-size:0.9rem;color:var(--ink-secondary);" id="fcCompleteSummary"></p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                  <button class="btn btn-primary" onclick="buildFlashcardSession()">Deal New Deck</button>
+                  <button class="btn" onclick="switchView('desk')">Back to Desk</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATIONARY RATING & PERSONAL DIRECTOR NOTE PANEL (OUTSIDE THE CARD) -->
+          <div class="fc-action-panel" id="fcActionPanel">
+            <div class="form-field">
+              <label for="fcPersonalNote">Personal Director Note (auto-saved)</label>
+              <input id="fcPersonalNote" type="text" placeholder="Jot a note for your Roblox / Blender game..." oninput="saveCurrentNote(this.value)">
+            </div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;">
+              Rate Recall (SM-2 + Tea Bean Wager)
+            </div>
+            <div class="rate-grid">
+              <button class="rate-btn again" onclick="rateCurrentCard(1)"><strong>1 :: Again</strong><span style="font-size:0.72rem;" id="intAgain">This round</span></button>
+              <button class="rate-btn hard" onclick="rateCurrentCard(2)"><strong>2 :: Hard</strong><span style="font-size:0.72rem;" id="intHard">1d</span></button>
+              <button class="rate-btn good" onclick="rateCurrentCard(3)"><strong>3 :: Good</strong><span style="font-size:0.72rem;" id="intGood">1d</span></button>
+              <button class="rate-btn easy" onclick="rateCurrentCard(4)"><strong>4 :: Easy</strong><span style="font-size:0.72rem;" id="intEasy">4d</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: FULL LEXICON (HUGE OLD COZY GRAND LIBRARY)
+         ====================================================================== -->
+    <section id="view-library" class="view">
+      <div class="library-banner">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:#9E7644;">GRAND ARCHIVE :: CARD CATALOG</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.38rem;">The Complete Studio Library</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" onclick="openModal('addModal')">[ + Shelve New Term ]</button>
+          <button class="btn btn-sm" onclick="openModal('exportModal')">[ Export DICTIONARY.md ]</button>
+          <button class="btn btn-sm" onclick="downloadProgressJSON()">[ Backup .json ]</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            [ Restore .json ]
+            <input type="file" accept=".json" style="display:none;" onchange="importProgressJSON(event)">
+          </label>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <input id="lexSearch" type="text" style="flex:2 1 200px;" placeholder="Search terms, meanings, prompts, or notes..." oninput="renderLibrary()">
+          <div class="select-wrap" style="flex:1 1 180px;">
+            <select id="lexShelfSelect" aria-label="Chapter Shelf" onchange="renderLibrary()"><option value="all">All 14 Shelves</option><option value="1">Shelf I: Leading the Team &amp; Talking to AI</option><option value="2">Shelf II: Game Design, Storyboards &amp; World Building</option><option value="3">Shelf III: How the AI Team &amp; Project Work Behind the Scenes</option><option value="4">Shelf IV: Combat Design &amp; Prototyping</option><option value="5">Shelf V: World Building, Map Pipelines &amp; Parallel Production</option><option value="6">Shelf VI: Modeling, Art &amp; 3D World Pipeline</option><option value="7">Shelf VII: Testing Worlds, Admin Panels &amp; Release Pipeline</option><option value="8">Shelf VIII: Companions, Leadership &amp; Co-Op Systems</option><option value="9">Shelf IX: World Architecture, Mount Travel &amp; Endgame</option><option value="10">Shelf X: Elements, Progression &amp; Build Economy</option><option value="11">Shelf XI: Story, Cutscenes &amp; Questline Design</option><option value="12">Shelf XII: AI Agent Engineering &amp; Token Efficiency</option><option value="13">Shelf XIII: Roblox, Luau &amp; Technical Architecture</option><option value="14">Shelf XIV: Game Feel &amp; Verification</option></select>
+            <span class="select-arrow">v</span>
+          </div>
+        </div>
+        <div class="toolbar-group" style="justify-content:flex-end;flex:0 1 auto;">
+          <span class="stamp stamp-rose" id="lexTotalStamp">0 VOLUMES</span>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="lexFilters">
+        <button class="pill-btn active" data-f="all" onclick="setLexFilter('all')">All</button>
+        <button class="pill-btn" data-f="new" onclick="setLexFilter('new')">New</button>
+        <button class="pill-btn" data-f="learning" onclick="setLexFilter('learning')">Learning</button>
+        <button class="pill-btn" data-f="mastered" onclick="setLexFilter('mastered')">Mastered</button>
+        <button class="pill-btn" data-f="starred" onclick="setLexFilter('starred')">[*] Starred</button>
+      </div>
+
+      <div id="libraryShelves"></div>
+    </section>
+  </div>
+
+  <!-- MODAL: INSTALL APP -->
+  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;">Install on Your Phone</h3>
+        <button class="btn btn-sm" onclick="closeModal('installModal')">Close</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:12px;">
+        Keep Blossom Study Desk on your home screen as a cozy standalone app — no chat required!
+      </p>
+      <div class="sticky-note" style="margin-bottom:14px;">
+        1. Tap <strong>Download index.html</strong> below.<br>
+        2. Upload to <strong>GitHub Pages</strong> (so Antigravity can push new words!) or drag-and-drop onto <strong>Netlify Drop</strong>.<br>
+        3. Open the link in Chrome or Safari and choose <strong>Add to Home screen</strong>.
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" onclick="downloadAppHTML()">[ Download index.html ]</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" style="flex:1;" onclick="downloadProgressJSON()">Backup .json</button>
+        <label class="btn btn-sm" style="flex:1;cursor:pointer;">
+          Restore .json
+          <input type="file" accept=".json" style="display:none;" onchange="importProgressJSON(event)">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SHELVE NEW TERM -->
+  <div class="modal-backdrop" id="addModal" onclick="if(event.target===this) closeModal('addModal')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;">Shelve New Term</h3>
+        <button class="btn btn-sm" onclick="closeModal('addModal')">Close</button>
+      </div>
+      <div class="form-field">
+        <label for="newCat">Shelf (Chapter)</label>
+        <div class="select-wrap">
+          <select id="newCat"><option value="1">Shelf I: Leading the Team &amp; Talking to AI</option><option value="2">Shelf II: Game Design, Storyboards &amp; World Building</option><option value="3">Shelf III: How the AI Team &amp; Project Work Behind the Scenes</option><option value="4">Shelf IV: Combat Design &amp; Prototyping</option><option value="5">Shelf V: World Building, Map Pipelines &amp; Parallel Production</option><option value="6">Shelf VI: Modeling, Art &amp; 3D World Pipeline</option><option value="7">Shelf VII: Testing Worlds, Admin Panels &amp; Release Pipeline</option><option value="8">Shelf VIII: Companions, Leadership &amp; Co-Op Systems</option><option value="9">Shelf IX: World Architecture, Mount Travel &amp; Endgame</option><option value="10">Shelf X: Elements, Progression &amp; Build Economy</option><option value="11">Shelf XI: Story, Cutscenes &amp; Questline Design</option><option value="12">Shelf XII: AI Agent Engineering &amp; Token Efficiency</option><option value="13">Shelf XIII: Roblox, Luau &amp; Technical Architecture</option><option value="14">Shelf XIV: Game Feel &amp; Verification</option></select>
+          <span class="select-arrow">v</span>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="newTerm">Term Name</label>
+        <input id="newTerm" type="text" placeholder="e.g., Coyote Time">
+      </div>
+      <div class="form-field">
+        <label for="newMeaning">Plain-English Meaning</label>
+        <textarea id="newMeaning" rows="3" placeholder="Explain in plain English..."></textarea>
+      </div>
+      <div class="form-field">
+        <label for="newPrompt">How to Use It in a Prompt</label>
+        <textarea id="newPrompt" rows="2" placeholder="e.g., Add 0.12s of Coyote Time to platform jumps."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveNewTerm()">[ Shelve in Library ]</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPORT DICTIONARY.MD -->
+  <div class="modal-backdrop" id="exportModal" onclick="if(event.target===this) closeModal('exportModal')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;">Export DICTIONARY.md</h3>
+        <button class="btn btn-sm" onclick="closeModal('exportModal')">Close</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--ink-secondary);margin-bottom:14px;">
+        Export all 14 shelves (including your custom terms and personal director notes) cleanly formatted for Antigravity.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1;" onclick="copyDictionaryMD()">[ Copy Markdown ]</button>
+        <button class="btn" style="flex:1;" onclick="downloadDictionaryMD()">[ Download .md ]</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. 14 CHAPTERS & FULL STUDIO DICTIONARY
+       ========================================================================== */
+    const CHAPTERS = [
+      { id: 1,  roman: "I",    suit: "<3", title: "Leading the Team & Talking to AI" },
+      { id: 2,  roman: "II",   suit: "<>", title: "Game Design, Storyboards & World Building" },
+      { id: 3,  roman: "III",  suit: "+",  title: "How the AI Team & Project Work Behind the Scenes" },
+      { id: 4,  roman: "IV",   suit: "*",  title: "Combat Design & Prototyping" },
+      { id: 5,  roman: "V",    suit: "<>", title: "World Building, Map Pipelines & Parallel Production" },
+      { id: 6,  roman: "VI",   suit: "*",  title: "Modeling, Art & 3D World Pipeline" },
+      { id: 7,  roman: "VII",  suit: "+",  title: "Testing Worlds, Admin Panels & Release Pipeline" },
+      { id: 8,  roman: "VIII", suit: "<3", title: "Companions, Leadership & Co-Op Systems" },
+      { id: 9,  roman: "IX",   suit: "<>", title: "World Architecture, Mount Travel & Endgame" },
+      { id: 10, roman: "X",    suit: "*",  title: "Elements, Progression & Build Economy" },
+      { id: 11, roman: "XI",   suit: "<3", title: "Story, Cutscenes & Questline Design" },
+      { id: 12, roman: "XII",  suit: "+",  title: "AI Agent Engineering & Token Efficiency" },
+      { id: 13, roman: "XIII", suit: "<>", title: "Roblox, Luau & Technical Architecture" },
+      { id: 14, roman: "XIV",  suit: "*",  title: "Game Feel & Verification" }
+    ];
+
+    const RAW_TERMS = [
+      // Ch 1
+      [1, "Creative Director", "The person who owns vision, taste, and player feel — not code or technical tools. (That's you.)", "\"Stay in Technical Director mode; only bring me Creative Director choices.\""],
+      [1, "Game Director (Head of Game)", "The overall lead who translates the Creative Director's vision into one unified game framework and aligns every department.", "\"As Head of Game, check if this new mechanic clashes with our Design Pillars.\""],
+      [1, "Technical Director", "The person who owns all coding, 3D modeling pipelines, tooling, and engine plumbing.", "\"Make the technical call yourself and just show me the playable result.\""],
+      [1, "Separation of Concerns", "Keeping creative ideas cleanly separated from technical plumbing so neither slows the other down.", "\"Strip out the technical details and tell me only what changes for the player.\""],
+      [1, "Progressive Disclosure", "Showing only the one decision needed right now instead of dumping everything at once.", "\"Use progressive disclosure — give me one problem at a time.\""],
+      [1, "Instructional Scaffolding", "Meeting you in plain English and gradually teaching sharper words so communicating gets easier over time.", "\"Scaffold this for me — give me 2-3 plain words I can reuse next time.\""],
+      [1, "Cognitive Load", "The mental effort needed to read a reply; walls of jargon waste it without improving the game.", "\"Lower cognitive load — give me 3 clear options and their trade-offs.\""],
+      [1, "Decision Fatigue", "When too many questions at once make every decision harder and worse.", "\"Queue the other questions and only show me the #1 blocker right now.\""],
+      [1, "Phase-Gate Process", "Building in small checkpoints where the team shows you something concrete/playable to approve before moving on.", "\"Build up to the next gate and show me something playable to judge.\""],
+      [1, "Read-Only vs. Write Access", "Everyone can read a rulebook, while only authorized leaders are allowed to edit it.", "\"Give the Modeling Department read-only access to the Constitution.\""],
+      // Ch 2
+      [2, "Living GDD", "The shared, constantly updated master document where vision, references, and mechanics are shaped before building.", "\"Update our Living GDD with what we just decided for combat.\""],
+      [2, "Kanban Board", "Columns of cards showing ideas moving through stages (Idea -> Shaping -> Locked for Build).", "\"Put this combat system on the Kanban Board under Shaping.\""],
+      [2, "Storyboard", "A step-by-step visual sequence showing what the player sees and feels scene-by-scene.", "\"Make a 5-step Storyboard of a player's first 5 minutes.\""],
+      [2, "Infinite Canvas", "An unbounded 2D zoomable whiteboard with a dot grid where notes, reference images, and mockups live spatially.", "\"Open a new Infinite Canvas board for the Boss Combat system.\""],
+      [2, "Directed Acyclic Graph (DAG)", "Visual cards linked top-to-bottom by arrows so every iteration traces straight back to the feedback that created it.", "\"Branch 4 new visual options downward in the DAG from my note.\""],
+      [2, "Visual Markup", "Giving feedback directly on the canvas by boxing winners, stamping X's over rejects, and sticking notes beside cards.", "\"Check my open marks on the Framework canvas and iterate.\""],
+      [2, "Mood Board", "Laying out reference images, sketches, and photos side by side so visual taste is aligned before modeling or coding.", "\"Build a Mood Board spread of medieval castles before Modeling starts.\""],
+      [2, "Iterative Design (Diverge-Converge)", "AI fans out 4-5 options horizontally (diverge), you pick 1 winner (converge), and the next row branches deeper.", "\"Diverge 4 rough combat mockups so I can X out the weak ones.\""],
+      [2, "Model Sheet (Turnaround)", "Multi-angle visual reference sheets (front/side/back) handed to Modeling so 3D models match the approved silhouette.", "\"Generate a Model Sheet once I circle the winning boss sketch.\""],
+      [2, "Spatial Memory", "Why an infinite canvas feels faster than long chats — your brain remembers where each idea lives on the map.", "\"Keep each system in its own zone on the canvas so spatial memory stays clean.\""],
+      [2, "Human-in-the-Loop (HITL)", "A workflow where AI produces fast visual breadth while the Creative Director steers taste with quick marks.", "\"Stay in HITL loop: show me rough options before locking anything.\""],
+      [2, "MDA Framework", "Separates rules (Mechanics), play outcomes (Dynamics), and feelings (Aesthetics).", "\"Take the combat Aesthetics from Elden Ring, not all its Mechanics.\""],
+      [2, "Core Loop", "The repeating cycle of action -> challenge -> reward a player does over and over.", "\"Show me how farming, hunting, and taming feed into one Core Loop.\""],
+      [2, "Feature Creep", "When adding just one more cool idea bloats the game until nothing finishes or fits together.", "\"Watch for feature creep — cut anything that doesn't feed our Core Loop.\""],
+      [2, "Greybox / Blockout", "Testing a level or mechanic using plain gray shapes first to prove it feels fun before final art.", "\"Greybox the boss arena and combat feel first before Modeling touches it.\""],
+      [2, "Vertical Slice", "One small, fully playable piece of the real game that proves the game is fun before building everything.", "\"Build a 10-minute Vertical Slice first before making 10 biomes.\""],
+      // Ch 3
+      [3, "Single Source of Truth (SSOT)", "One agreed master place where the real version lives so two documents never contradict each other.", "\"Keep docs/ as our Single Source of Truth synced to Git.\""],
+      [3, "Requirements Traceability", "Linking every mechanic card back to which reference inspired it and which department builds it.", "\"Keep traceability — link every new mechanic card to its reference.\""],
+      [3, "Orchestrator-Workers Pattern", "One lead AI breaks big goals into clean jobs and coordinates specialist AI groups.", "\"Act as Orchestrator and break this feature down for Modeling and Mechanics.\""],
+      [3, "Bounded Context", "The strict territory one department owns so departments never break each other's work.", "\"Keep this strictly inside the Mechanics Bounded Context.\""],
+      [3, "Design by Contract", "Agreed interface rules for how two departments' systems plug together before either builds.", "\"Lock the Interface Contract between Modeling rigs and Mechanics hitboxes first.\""],
+      [3, "Blackboard Architecture", "A shared workspace of saved project files so every AI chat reads the same truth across sessions.", "\"Write the final decision onto the Blackboard so Modeling sees it.\""],
+      [3, "AGENTS.md", "A repo-level instruction file at the top of the project folder that every AI chat reads automatically.", "\"Update AGENTS.md so new department chats follow this rule automatically.\""],
+      [3, "Context Engineering", "Keeping AI rule files short, sharp, and focused so important rules never get buried.", "\"Keep the department brief tight — good context engineering, no fluff.\""],
+      [3, "Instruction Hierarchy", "Clear rank order deciding which rule wins if two instructions clash (Constitution > Department > Task).", "\"Follow Instruction Hierarchy: the Constitution overrides that local tweak.\""],
+      [3, "Architectural Decision Record (ADR)", "A short, numbered note recording why a major choice was made so future AI chats do not undo it.", "\"Log this choice as an ADR so future chats don't question it.\""],
+      [3, "Conway's Law", "A game's structure naturally ends up shaped like the teams that built it.", "\"Split our departments along clean gameplay lines so Conway's Law works for us.\""],
+      [3, "Version Control (Git)", "Automatic save-slots and undo history for every project file so departments combine work safely.", "\"Commit this milestone cleanly to Git so we can always roll back.\""],
+      [3, "Inverse Conway Maneuver", "Splitting AI departments to match the clean game architecture you want.", "\"Use the Inverse Conway Maneuver — split by runtime system, not by reference title.\""],
+      [3, "Cross-Functional Team", "A small team mixing skills on one feature instead of tossing unfinished pieces over a wall.", "\"Keep Combat and Animation aligned as a cross-functional vertical slice.\""],
+      [3, "Technical Artist (Tech Art)", "The bridge between Modeling/Art and Code ensuring rigs and models fit performance limits.", "\"Check with Tech Art rules before Modeling exports a giant monster rig.\""],
+      [3, "Data-Driven Design", "Storing weapons, spells, and stats in clean tables instead of hard-coding each one.", "\"Make weapons and spells data-driven so we can tweak styles fast.\""],
+      [3, "Entity Component System (ECS)", "Building game objects out of mix-and-match building blocks (Health, Parry, AI, Lootable).", "\"Use an ECS-style setup so players, soldiers, and bosses share combat logic.\""],
+      [3, "Virtual Economy (Faucets & Sinks)", "Balancing how gold and gear enter the game (faucets) vs. leave it (sinks).", "\"Design the trading and wipe economy with clean faucets and sinks.\""],
+      [3, "Single-Writer Rule", "Ensuring two AI departments never edit the exact same live Studio place or file at once.", "\"Enforce Single-Writer integration through Head of Game.\""],
+      [3, "Integration Testing", "Testing whether two departments' separate work functions together in live playtests.", "\"Run integration testing whenever a department hands off a finished asset.\""],
+      [3, "A/B Testing", "Building 2-3 concrete versions side by side so you can play them directly and pick the winner.", "\"Run an A/B test on parry timing: crisp window vs. wider window.\""],
+      [3, "Rapid Prototyping", "Throwing together a fast, rough playable test to learn whether an idea is fun.", "\"Rapid-prototype two sword combos in our Combat sandbox first.\""],
+      [3, "Double-Loop Learning", "Not only fixing a mistake, but updating studio rules so every department avoids it forever.", "\"Apply double-loop learning — add why we rejected Option B to LEARNING_LOG.md.\""],
+      [3, "Retrospective", "A short check-in after every test capturing what worked, what failed, and what rule to keep.", "\"Write a 3-line retrospective in LESSONS.md before building Version 2.\""],
+      [3, "Model-Agnostic Architecture", "Keeping rules and decisions in project files so you can swap between Gemini, Claude, and local models anytime.", "\"Keep everything in our Model-Agnostic Architecture with zero lost progress.\""],
+      [3, "Style Drift", "Small shifts in tone or code conventions when different AI models take turns on a project.", "\"Watch for Style Drift between models — follow AGENTS.md strictly.\""],
+      [3, "LLM Wiki", "Compiling raw sources into an AI-maintained interlinked wiki so agents never re-read raw logs every chat.", "\"Run an LLM Wiki ingest pass on our questlines and lint for contradictions.\""],
+      [3, "Context Bloat", "Stuffing too many irrelevant rules or skills into a project so the AI wastes tokens every turn.", "\"Keep our toolkit curated — zero Context Bloat from unrelated skills.\""],
+      [3, "Blast Radius Audit", "Checking everything a code or contract change could break across other departments.", "\"Run a Blast Radius Audit before changing LiveConfig or weapon grip attachments.\""],
+      // Ch 4
+      [4, "Reference Reel", "Short gameplay video clips with timestamps showing exact combat timings and impacts.", "\"Watch my Reference Reel — look at 0:12 for the parry feel.\""],
+      [4, "Combat Gym", "A bare, distraction-free test room where we isolate one combat mechanic at a time.", "\"Let's open the Combat Gym and test only dodge rolls first.\""],
+      [4, "Game Feel (Juice)", "Split-second details like hitstop, sparks, recoil, and sound that make attacks feel sharp.", "\"Option A looks right, now add heavier Game Feel on the parry clash.\""],
+      [4, "Asymmetric Matchups", "Designing enemies so every build feels strong against some foes and challenged by others.", "\"Parry builds should crush rushdown duelists but struggle against AoE brutes.\""],
+      [4, "Perilous Telegraph", "A clear visual flash and distinct sound warning that an incoming attack cannot be parried.", "\"Give this boss slam a crimson Perilous Telegraph so players know to dodge.\""],
+      [4, "Area Denial (AoE Hazard)", "Shockwaves or lingering zones that punish standing still and force movement.", "\"Add an Area Denial shockwave so parry-only builds reposition.\""],
+      [4, "Enemy Archetype Matrix", "Organizing enemies into clear tactical roles (Duelist, AoE Brute, Ranged, Warband).", "\"Build our Enemy Archetype Matrix with 1 Duelist and 1 AoE Brute.\""],
+      [4, "Frame Data", "Splitting every attack into Startup (windup), Active (hitbox hurts), and Recovery (cooldown).", "\"Keep slow Startup on the greatsword, shorten Recovery for combos.\""],
+      [4, "Hitstop (Hitlag)", "A tiny freeze (2-8 frames) when a hit or parry connects, giving strikes crunch and weight.", "\"Add heavier Hitstop and a spark burst when a parry breaks posture.\""],
+      [4, "Input Buffer", "A short memory window (0.1-0.15s) firing an early button press on the first free frame.", "\"Widen the Input Buffer so dodging after a heavy swing feels snappy.\""],
+      [4, "Attack Token", "A turn-order rule where only 1 enemy holds permission to attack at a time in groups.", "\"Use an Attack Token queue so enemies attack cleanly instead of ganking.\""],
+      [4, "Souls Lock-On Camera", "Snapping your camera smoothly onto an enemy with a reticle while you strafe and parry.", "\"Tighten the Lock-On angle so big bosses never hide behind my character.\""],
+      [4, "Hurtbox Forgiveness", "Making an enemy's actual AoE damage zone slightly smaller than the visual danger ring.", "\"Add 2 studs of Hurtbox Forgiveness to the Brute's slam ring.\""],
+      [4, "Audio Telegraphing", "Giving every combat move and outcome its own unmistakable sound cue.", "\"Make the unparryable heavy sound totally different from a normal swing.\""],
+      [4, "Target Cycling", "Snapping your lock-on reticle smoothly from one enemy to the next in a group fight.", "\"Make Target Cycling snappy so I can flick from Duelist to Brute.\""],
+      // Ch 5
+      [5, "DCC Bridge", "Exporting universal 3D files (.glb / .fbx) from Blender, Gaea, or Houdini into Studio.", "\"Build 4 ruin kits through our Blender DCC bridge and auto-import.\""],
+      [5, "Heightmap & Colormap", "16-bit elevation grayscale paired with biome color images for Roblox Terrain.", "\"Generate 4 frontier canyon heightmaps + colormaps to compare.\""],
+      [5, "Modular Kit (Kitbashing)", "Snap-together reusable walls, cliffs, arches, and towers for fast world assembly.", "\"Make a 12-piece modular frontier ruin kit to kitbash watchtowers.\""],
+      [5, "Batch Variation Fan-Out", "Spinning up multiple subagents to generate 4-8 distinct variations in one round.", "\"Run a 6-variant fan-out on this canyon landmark.\""],
+      [5, "Preflight Validation", "Checking triangle limits, stud scale, textures, and orientation before import.", "\"Run preflight validation on our exported .glb cliff kit.\""],
+      [5, "Terrain Material Slots", "Roblox's 62 custom terrain paint slots for distinct rock and earth textures.", "\"Assign separate terrain material slots for red rock and mossy stone.\""],
+      [5, "SLIM Distant Models", "Cloud-built far-away stand-ins keeping distant landmarks visible without lagging FPS.", "\"Enable SLIM on our distant frontier fortresses.\""],
+      [5, "Non-Destructive Modifier", "A reversible Blender effect controlled by sliders that never ruins the base mesh.", "\"Add a non-destructive terrain ruggedness slider to Option A.\""],
+      [5, "Scale Ruler", "Fixed reference silhouettes (5.5-stud player, 12-soldier wall) to verify scale.", "\"Turn on the 12-Squad Scale Ruler to check canyon road width.\""],
+      [5, "Double Diamond", "Diverge wide -> Converge to 1 winner -> Diverge deeper -> Lock 1 Final.", "\"Run this watchtower through a Double Diamond funnel.\""],
+      [5, "Selection Gate", "Choosing strictly 1 winner per generation to keep direction razor sharp.", "\"Hit the Selection Gate on Gen 1 — lock Option B.\""],
+      [5, "Generation Branch", "Child variations forked directly off your chosen winner in a clean visual tree.", "\"Fork Gen 2 off my Gen 1 winner with 4 sharper variants.\""],
+      // Ch 6
+      [6, "Lookdev", "Perfecting lighting, materials, and craft on one benchmark asset before mass-production.", "\"Do Lookdev on one knight helm before modeling 20 pieces.\""],
+      [6, "Trim Sheet", "One shared PBR texture packed with repeating strips of carved stone, bevels, and rivets.", "\"Author one weathered medieval Trim Sheet for all ruins.\""],
+      [6, "PBR (SurfaceAppearance)", "Separate Color, Normal, Roughness, Metalness, and Emissive maps for realistic light.", "\"Bake full PBR maps and hook up SurfaceAppearance in Studio.\""],
+      [6, "Texel Density", "Consistent texture sharpness per stud so small props and huge walls match seamlessly.", "\"Match our studio Texel Density across weapons and ruins.\""],
+      [6, "Reference Board", "Curated visual spread sorted into Silhouette, Face, Outfit, Weapon, and Palette.", "\"Open a new Reference Board bay for Companion #1.\""],
+      [6, "Callout Sheet", "Short notes pointing to exact parts of references ('keep this collar', 'cut the cape').", "\"Read my Callouts next to the pins before diverging Gen 1.\""],
+      [6, "Orthographic Turnaround", "Perspective-free Front, Side, and Back drawings matching height lines for 3D sculpts.", "\"Generate the Orthographic Turnaround before sculpting in Blender.\""],
+      [6, "Fidelity Ceiling", "The detail limit that still feels native to Roblox instead of clashing AAA realism.", "\"Keep every sword inside our Roblox Fidelity Ceiling.\""],
+      [6, "Image-to-3D Pipeline", "Locking a 2D concept first, then generating the sculpted 3D mesh from that image.", "\"Run this Lantern through our Image-to-3D Pipeline.\""],
+      [6, "Retopology & Socket Pass", "Cleaning a generated mesh in Blender: lower triangles, remove gloss, snap rig sockets.", "\"Take the generated lantern mesh into Blender for a Socket Pass.\""],
+      [6, "Semantic Segmentation", "Splitting a 3D prop into separate named pieces (cage, glass, base) for live tinting.", "\"Keep Semantic Segmentation enabled so scripts tint Soul glass live.\""],
+      [6, "Baked Lighting vs. Live Core", "Replacing fake painted flames on glass with real animated lights inside transparent glass.", "\"Strip Baked Lighting off the lantern glass and wire a Live Core.\""],
+      [6, "Negative Space", "Real physical cutouts carved through a cage or visor so light shines right through.", "\"Carve real Negative Space cutouts in the lantern cage.\""],
+      [6, "Volumetric God-Rays", "Slanted beams of colored light cutting through dark air via additive Beam ribbons.", "\"Add subtle Volumetric God-Rays shooting out of the Belt Lantern.\""],
+      [6, "Gobo Light Projection", "Projecting patterned stained-glass or bar-shadow shapes onto floors and walls.", "\"Use a stained-glass Gobo Light Projection under the lantern.\""],
+      [6, "Spring-Damper Pendulum", "Code-driven secondary physics for hanging lanterns, capes, and chains on Motor6D.C0.", "\"Drive the hip lantern swing with a Spring-Damper Pendulum.\""],
+      [6, "Raycast Occlusion Clipping", "Testing light rays against walls/body so beams stop cleanly instead of clipping.", "\"Keep Raycast Occlusion Clipping active on lantern beams.\""],
+      [6, "Gaussian Feathering", "Soft bell-curve alpha fade on VFX textures so beams look silky with no blocky edges.", "\"Upload a Gaussian-Feathered texture for magical beams.\""],
+      [6, "Tyndall Dust Motes", "Softly glowing dust and embers drifting inside a light beam for atmosphere.", "\"Layer subtle Tyndall Dust Motes inside dungeon sunbeams.\""],
+      // Ch 7
+      [7, "Staging Environment", "Separate safe testing arenas where prototypes break freely without touching Dream World.", "\"Keep this monster in Staging until approved for Dream World.\""],
+      [7, "Feature Toggles (Flags)", "Live on/off switches swapping Option A, B, and C instantly with no restart.", "\"Put both parry timings behind an A/B Feature Toggle.\""],
+      [7, "Creator Admin Panel", "Creator-only in-game panel for teleporting, live stats, and exporting feedback.", "\"Add giant monster aggro toggle to the Creator Admin Panel.\""],
+      [7, "LiveOps (Live Config)", "Tuning speed, gravity, parry window, and damage live without stopping Playtest.", "\"Wire sword swing speed into LiveConfig.\""],
+      [7, "Test Harness", "Standardized test pads and targets built to compare options fairly.", "\"Drop all three shield prototypes onto the Combat Test Harness.\""],
+      [7, "Promotion Pipeline", "Conveyor belt from rough Examples -> approved Ready -> live Dream World.", "\"Option B won — promote it to Ready #1.\""],
+      [7, "Spatial Issue Tracking", "3D comment pins dropped directly onto world objects with hierarchy paths.", "\"Check the 3 Spatial Comment Pins I dropped on the castle tower.\""],
+      [7, "Release Management", "Disciplined gate controlling when Ready features merge into Dream World.", "\"Merge Combat Ready #1 and Modeling Ready #1 into Dream World.\""],
+      [7, "Sub-Place", "Separate Roblox places inside one experience for Dream World and Testing Worlds.", "\"Create a separate Sub-Place for each department's Testing World.\""],
+      [7, "Diegetic UI", "Styling menus as real world objects (parchment, brass) instead of sci-fi popups.", "\"Keep menus Diegetic — medieval parchment and brass.\""],
+      [7, "Atmospheric Perspective", "Sea-mist haze and warm horizon tint making huge maps feel vast and readable.", "\"Dial in subtle Atmospheric Perspective on the horizon.\""],
+      [7, "WIP Checkpoint", "Early rough screenshot or playable build shared before time is spent polishing.", "\"Send me a WIP Checkpoint of the greybox parry before VFX.\""],
+      [7, "Milestone Gate", "Go/no-go checkpoint (Blockout -> Playable A/B -> Polish -> READY).", "\"Stop at Gate 1 and show me the silhouette screenshot.\""],
+      // Ch 8
+      [8, "Point-Buy Roster", "Total Leading Capacity budget where recruits cost Power Points (many cheap vs. few elite).", "\"Let a 10-capacity leader field five Power-2 guards or two Power-5 heroes.\""],
+      [8, "Dynamic vs. Fixed Power Cost", "Whether a companion's Power Cost climbs as they level or stays fixed forever.", "\"Prototype Dynamic vs. Fixed Power Cost before locking balance.\""],
+      [8, "Paper-Doll Loadout", "Full RPG gear customization swapping weapons, armor, and spells on AI allies.", "\"Give this companion a Paper-Doll Loadout for greatshield and Flame Mantra.\""],
+      [8, "Personal Companion Arc", "Multi-step story quest unique to a named companion unlocking lore or gear.", "\"Write a 3-stage Companion Arc for our eccentric frontier knight.\""],
+      [8, "Radial Command Wheel", "Hold-to-open circular menu to flick squad orders mid-fight without pausing.", "\"Build a Hold-to-Command Radial Wheel on [T].\""],
+      [8, "Contextual Ping", "Aimed crosshair order ('Focus Target' on enemy, 'Move Here' on hill).", "\"Add Contextual Pings inside Command Mode.\""],
+      [8, "Dynamic Encounter Scaling", "Adjusting dungeon HP/spawns based on how many real human friends enter.", "\"Apply Dynamic Encounter Scaling inside dungeons.\""],
+      [8, "AI Leash & Entity Cap", "Pulling lagging companions close and capping active entities for smooth FPS.", "\"Add a smart AI Leash so companions never get stuck on cliffs.\""],
+      // Ch 9
+      [9, "Overworld Continent", "One continuous mainland map sized for mount speed and distant landmarks.", "\"Space frontier towns for Mount-Scale travel across one continent.\""],
+      [9, "Private Instanced Estate", "Solo, invite-only Roblox sub-place strictly for your Home Plot.", "\"Make the Home Plot a Private Instanced Estate.\""],
+      [9, "Instanced Encounter Sub-Place", "Separate dungeon/boss sub-places entered through physical mainland gates.", "\"Route this boss ruin into an Instanced Encounter Sub-Place.\""],
+      [9, "Content Gating", "Locking endgame danger zones behind clear milestones so leveling stays safe.", "\"Gate the Outer Wilds behind Max Level or Main Story completion.\""],
+      [9, "PvPvE Frontier Zone", "Endgame danger zone mixing PvP players and tougher PvE monsters over rare loot.", "\"Design the Outer Wilds as a high-stakes PvPvE Frontier Zone.\""],
+      [9, "Chase Rewards", "Exclusive rare gear and Elements obtainable only in the endgame frontier.", "\"Reserve two legendary Elements as Outer Wilds Chase Rewards.\""],
+      [9, "World Streaming (StreamingEnabled)", "Roblox chunk loader streaming distant map parts smoothly as you ride.", "\"Tune StreamingEnabled with persistent distant landmarks.\""],
+      [9, "Cross-Place Data Handshake", "Safely saving and transferring gear, roster, and Home Plot across teleports.", "\"Verify our Cross-Place Data Handshake so companions never desync.\""],
+      // Ch 10
+      [10, "Quest-Gated Unlock", "Earning each Element through its own world questline instead of a menu.", "\"Make every new Element a Quest-Gated Unlock.\""],
+      [10, "Soft Cap vs. Hard Cap", "Letting players mix freely with Skill Point trade-offs instead of banning combos.", "\"Keep multi-Element mixing Soft-Capped by Skill Points.\""],
+      [10, "Skill Point Budget", "Fixed total point pool forcing meaningful build specialization.", "\"Tune our Skill Point Budget so mixing 3 Elements feels specialized.\""],
+      [10, "Innate Companion Affinity", "Locking unique companions to their built-in Element for story identity.", "\"Respect Innate Companion Affinity — swap armor, not Element.\""],
+      [10, "Data-Driven Registry", "Plug-in data tables for Elements so adding 10+ later needs no core rewrites.", "\"Store all Elements in a Data-Driven Registry.\""],
+      [10, "Use-Based Progression", "Leveling skills by doing matching actions (parrying, swinging, casting).", "\"Wire Use-Based Progression so parrying trains combat skills directly.\""],
+      [10, "Training Hotspots", "Hidden world spots that level specific skills faster, rewarding knowledge.", "\"Place two Training Hotspots on the frontier.\""],
+      [10, "Loot Table & Drop Weight", "Probability tables controlling rare item and monster-part drops.", "\"Give this apex beast a rare horn drop for crafting.\""],
+      [10, "SL1 Viability", "Tuning math so a skilled Level 1 player can legally beat any boss.", "\"Verify SL1 Viability — no unavoidable damage.\""],
+      [10, "Inverse-Level XP Scaling", "Bigger boss XP rewards for beating a boss underleveled.", "\"Add Inverse-Level XP Scaling as an underdog bonus.\""],
+      [10, "Anti-Cheese Design", "Hardening arenas and leashes so bosses cannot be trapped or cliff-sniped.", "\"Run an Anti-Cheese pass on this boss arena.\""],
+      [10, "Soft Gate", "Blocking harder areas naturally with tough guardians rather than invisible walls.", "\"Place a Soft Gate guardian knight on the bridge.\""],
+      [10, "Corruption Gauge", "Escalating risk-reward danger bar unlocking dark synergy as it climbs.", "\"Balance Corruption Gauge so 70% feels thrilling.\""],
+      [10, "Downed State (DBNO)", "Brief knocked-down window at 0 HP where friends/companions can revive you.", "\"Give players a 15-second Downed State for clutch revives.\""],
+      [10, "Spatial Grid Inventory", "2D cell-based Tarkov-style inventory where items occupy real width x height boxes.", "\"Make this boss horn take a 4x3 footprint.\""],
+      [10, "Equip Load vs. Soft Encumbrance", "Roll tier tied to worn Equip Load; walk speed tied to Carried Weight.", "\"Keep Equip Load tied to roll tiers.\""],
+      [10, "Shared World Container", "One physical corpse loot grid shared by your whole Co-Op party in real time.", "\"Make fallen bosses a Shared World Container.\""],
+      [10, "Party Loot Lock", "60-second anti-ninja protection locking PvE boss drops to the winning party.", "\"Enforce a 60s Party Loot Lock on Mainland bosses.\""],
+      [10, "Chromatic Soul Economy", "Color-coded souls per stat/Element filling a diegetic Belt Lantern vessel.", "\"Wire our Belt Lantern around a Chromatic Soul Economy.\""],
+      [10, "Lossy Cross-Conversion", "Paying off-color souls for another stat at a steep 3:1 penalty.", "\"Set Lossy Cross-Conversion to 3:1 in LiveConfig.\""],
+      [10, "Death Spiral", "When dying strips gear/money so badly you cannot recover or fight back.", "\"Ensure buyback can never trigger a Death Spiral.\""],
+      [10, "Retry Loop Friction", "Dead time between dying to a boss and swinging your sword again.", "\"Keep Retry Loop Friction under 15 seconds.\""],
+      [10, "Second-Wind Gamble", "Rising immediately mid-fight at 100% Corruption — one more death wipes you.", "\"Make Second-Wind Gamble available only below 100% Corruption.\""],
+      [10, "Soul Scar", "Permanent minimum Corruption floor left after each cleanse.", "\"Add a Soul Scar after each Demon Deal cleanse.\""],
+      [10, "Rebuild Velocity", "How fast and exciting spinning up a fresh character feels after a Wipe.", "\"Balance Wipe rate against Rebuild Velocity.\""],
+      [10, "Split Quest Persistence", "Tagging quests as Account-Bound (saved forever) vs. Character-Bound (resets on Wipe).", "\"Use Split Quest Persistence so Element unlocks stay account-bound.\""],
+      // Ch 11
+      [11, "Diegetic Character Creation", "Making class picking a physical in-world scene of Fallen Warrior statues.", "\"Make the Hall of Fallen Warriors a Diegetic Character Creation room.\""],
+      [11, "Power Foreshadowing", "Showing a thrilling glimpse of late-game mastery right at minute 1.", "\"Use Power Foreshadowing on each warrior statue.\""],
+      [11, "Cold Open & Tracking Shot", "Dropping straight into battle followed by an unbroken camera sweep to the hero.", "\"Keep the Cold Open tight — 20 seconds of battle then Tracking Shot.\""],
+      [11, "Inciting Incident", "The dramatic shock shattering the hero's peaceful normal life.", "\"Make the Lantern shattering the roof feel unforgettable.\""],
+      [11, "Diegetic Tutorial", "Teaching combat controls naturally inside story with a skip button.", "\"Build the Demon's Dream as a skippable Diegetic Tutorial.\""],
+      [11, "Origin-Branched Narrative", "Starting class branching Main Questline and unlocking unique NPC dialogues.", "\"Branch Act 1 dialogues by Origin-Branched Narrative.\""],
+      [11, "Devil's Bargain", "Charismatic, openly villainous patron who empowers you with hidden motives.", "\"Write the Demon's speech as a Devil's Bargain.\""],
+      // Ch 12: AI Agent Engineering & Token Efficiency
+      [12, "Tautological Test", "A fake-safe test proving 'code does what code currently does' instead of testing your spec invariants.", "\"No tautological tests — derive every stamina assertion from the spec.\""],
+      [12, "Inner Loop vs. Outer Loop", "Inner Loop = coding & verifying; Outer Loop = external bugs/reference canvas feeding fresh truth in.", "\"Wire our Reference Vault into the Outer Loop.\""],
+      [12, "Hill Climbing", "Measurable metric + automated verification loop iterating to keep gains and discard regressions.", "\"Run hill climbing to cut frame time below 1.5ms.\""],
+      [12, "Deterministic CLI Wrapper", "Wrapping repeatable glue checks into reusable scripts so agents save tokens for judgment.", "\"Bundle our Blender check into a Deterministic CLI.\""],
+      [12, "Inverse Trust Pyramid", "Maximum weight on deterministic code/types/lints, minimum weight on expensive Markdown prose.", "\"Replace this prose rule with a Selene lint check.\""],
+      [12, "Smart Zone vs. Dumb Zone", "Keeping active context lean (<120K-150K tokens) where reasoning stays sharp and cheap.", "\"Persist decisions to docs/ and compact before implementing.\""],
+      [12, "Stacked Diffs", "Splitting big features into small, sequential, independently reviewable pull requests.", "\"Break this overhaul into 4 Stacked Diffs.\""],
+      [12, "Two-Way vs. One-Way Doors", "Two-Way Doors reverse cleanly; One-Way Doors (DataStore migrations) require human approval.", "\"Pause for approval before the One-Way Door DataStore migration.\""],
+      [12, "Lint Ratcheting", "Banning zero NEW violations while phasing out legacy violations incrementally.", "\"Ratchet a lint rule banning :: any in new scripts.\""],
+      [12, "Chesterton's Fence", "Never deleting an existing rule or workaround until you read its ADR and know why it exists.", "\"Check the ADR before removing that Motor6D offset.\""],
+      [12, "Grill-with-Docs", "Structured pre-coding interview saving settled terms/ADRs before writing code.", "\"Run /grill-with-docs on our Corruption economy first.\""],
+      [12, "Wayfinder", "Mapping massive multi-session systems into a graph of decision tickets.", "\"Switch from grilling into Wayfinder mode for Outer Wilds.\""],
+      [12, "Gardening Buffer", "A queue doc logging tech debt spotted outside the current task to fix systemically later.", "\"Log that unrelated anti-pattern in GARDEN_BUFFER.md.\""],
+      [12, "Pass-by-Reference", "Cloud & local models exchange file paths and tiny summaries instead of huge raw logs.", "\"Summarize crash.log locally and return only a 50-token diagnosis.\""],
+      [12, "Token-Efficiency Paradox", "When naive delegation wastes MORE cloud tokens piping giant local outputs back into chat.", "\"Write generated dialogue straight to disk via MCP.\""],
+      [12, "Sequential LLM Council", "Running 2-3 heterogeneous local models one by one in 12 GB VRAM for cohesion audits.", "\"Invoke the Sequential LLM Council to audit AGENTS.md cohesion.\""],
+      [12, "Comment Audit", "Stripping narration comments and replacing 'workaround fig leaves' with clean fixes.", "\"Run a Comment Audit and promote true whys into ADRs.\""],
+      [12, "Generator CLI", "0-token script replacing repetitive prose scaffolding skills for 100% consistency.", "\"Replace our new-feature skill with a Generator CLI.\""],
+      [12, "Buy-Hard Trap", "Over-building automation tooling before shipping a playable game.", "\"Ship the Combat Vertical Slice before automating fuzz swarms.\""],
+      // Ch 13: Roblox, Luau & Technical Architecture
+      [13, "Rojo", "Sync tool keeping Roblox Luau scripts as real disk files for Git, linters, and Antigravity.", "\"Keep all gameplay scripts synced via Rojo.\""],
+      [13, "Rokit", "Fast toolchain manager pinning exact versions of Rojo, Lune, StyLua, and Selene.", "\"Pin our CLI versions inside rokit.toml.\""],
+      [13, "Lune", "Standalone Luau runtime executing logic and invariant tests in milliseconds outside Studio.", "\"Run combat math property tests under Lune.\""],
+      [13, "StyLua & Selene", "Automated Luau formatter and static linter catching footguns at zero token cost.", "\"Gate every commit on stylua --check and selene.\""],
+      [13, "Luau Strict Typing (--!strict)", "Static type checking catching illegal states before playtesting.", "\"Mark every core module --!strict.\""],
+      [13, "Roblox Studio MCP", "Built-in MCP server letting Antigravity inspect DataModel and playtest automatically.", "\"Use Studio MCP to run Sandbox_Combat and read logs.\""],
+      [13, "Replication Boundary", "Hard wall between Server-authoritative truth and Client presentation.", "\"Validate every hit and loot pickup strictly on the server.\""],
+      [13, "Trove / Janitor Lifecycle", "Cleanup containers disconnecting events and destroying instances to prevent leaks.", "\"Route every listener through a Trove wrapper.\""],
+      [13, "DataStore Session Locking", "Locking a save profile to one server at a time to prevent duplication bugs.", "\"Verify Session Locking across Cross-Place Teleports.\""],
+      [13, "Network Contract", "Single typed module wrapping all RemoteEvents so payloads never silently desync.", "\"Route Radial Command orders through our typed Network Contract.\""],
+      [13, "Directory Import Boundary", "Automated checks preventing client scripts from importing server modules.", "\"Block src/client from importing src/server.\""],
+      [13, "Internal Mini-DSL", "Declarative src/core/ builders guiding agents structurally toward on-vision code.", "\"Define this boss move using our ability Mini-DSL.\""],
+      [13, "VRAM Contention", "Studio, Blender, and local LLMs competing for the same 12 GB GPU memory pool.", "\"Set Ollama keep_alive to 2m to protect Studio FPS.\""],
+      [13, "Local Reference Vault (RAG)", "Incremental GPU pipeline tagging thousands of canvas images so agents fetch only top-5.", "\"Query the Local Reference Vault for top-5 lantern silhouettes.\""],
+      // Ch 14: Game Feel & Verification
+      [14, "Verification Skill", "Giving an agent hands and eyes to run the game and prove behavior passes.", "\"Run verify-roblox and show me real playtest logs.\""],
+      [14, "Feature Map", "Player-perspective map of every HUD screen and mechanic inside your verification skill.", "\"Update FEATURE_MAP.md with the Radial Command Wheel.\""],
+      [14, "Statechart", "Visual state-machine diagram exposing impossible transitions and soft-locks pre-coding.", "\"Render a Statechart for Combat + Downed + Second-Wind.\""],
+      [14, "Property-Based Testing", "Hammering systems with thousands of randomized valid inputs against strict invariants.", "\"Fuzz Chromatic Soul conversion math under Lune.\""],
+      [14, "Formal Verification (TLA+)", "Model-checking concurrent flows (trading, looting) to rule out race conditions.", "\"Write a TLA+ spec for Shared World Container loot locks.\""],
+      [14, "Mutation Testing", "Intentionally injecting tiny bugs to verify your test suite actually catches them.", "\"Run mutation testing on parry window math.\""],
+      [14, "Snapshot Testing", "Comparing structured output against an approved baseline to catch accidental drift.", "\"Add a snapshot test for our default LiveConfig table.\""],
+      [14, "Telemetry Hook", "Lightweight structured error/timing logging wired early into src/core/.", "\"Log boss wipe timing with a Telemetry Hook.\""],
+      [14, "Socratic Tutor Mode", "Teaching concepts through guided questions instead of dumping black-box code.", "\"Switch to Socratic Tutor Mode to explain Luau metatables.\""]
+    ];
+
+    /* ==========================================================================
+       2. PERSISTENT STATE (SM-2, TEA BEANS, DOJO KI, TEA CUPS, NOTES, STARS)
+       ========================================================================== */
+    const STORAGE_KEY = "blossom_lexicon_v3";
+    const DAILY_GOAL = 15;
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function defaultState() {
+      return {
+        sm2: {},
+        starred: {},
+        notes: {},
+        customTerms: [],
+        streak: 0,
+        lastStudyDate: null,
+        dailyDate: getTodayStr(),
+        dailyCount: 0,
+        petalsOn: true,
+        teaCups: 0,
+        teaSipLevel: 4,
+        beans: 100,
+        beanStreak: 0,
+        dojoKi: 0,
+        dojoStreak: 0,
+        dojoHits: 0,
+        dojoTotal: 0
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const s = Object.assign(defaultState(), JSON.parse(raw));
+        if (s.dailyDate !== getTodayStr()) {
+          s.dailyDate = getTodayStr();
+          s.dailyCount = 0;
+          s.teaCups = 0;
+          s.teaSipLevel = 4;
+        }
+        return s;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function slugify(s) {
+      return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+
+    function getAllTerms() {
+      const base = RAW_TERMS.map((r, i) => ({
+        id: "t-" + r[0] + "-" + slugify(r[1]) + "-" + i,
+        catId: r[0],
+        term: r[1],
+        meaning: r[2],
+        prompt: r[3]
+      }));
+      return base.concat(state.customTerms || []);
+    }
+
+    function getChapter(id) {
+      return CHAPTERS.find(c => c.id === id) || CHAPTERS[0];
+    }
+
+    function getSM2(id) {
+      return state.sm2[id] || { ease: 2.5, interval: 0, reps: 0, due: 0 };
+    }
+
+    function getMasteryStatus(id) {
+      const r = state.sm2[id];
+      if (!r || r.reps === 0) return "new";
+      return r.interval >= 14 ? "mastered" : "learning";
+    }
+
+    function previewSM2(rec, q) {
+      let ease = rec.ease || 2.5, reps = rec.reps || 0, interval = rec.interval || 0;
+      if (q === 1) { reps = 0; interval = 0; ease = Math.max(1.3, ease - 0.2); }
+      else {
+        if (reps === 0) interval = q === 4 ? 4 : 1;
+        else if (reps === 1) interval = q === 2 ? 3 : (q === 4 ? 8 : 6);
+        else interval = Math.max(1, Math.round(interval * (q === 2 ? 1.2 : (q === 4 ? ease * 1.3 : ease))));
+        reps += 1;
+        if (q === 2) ease = Math.max(1.3, ease - 0.15);
+        if (q === 4) ease = Math.min(3.0, ease + 0.15);
+      }
+      return { ease, reps, interval };
+    }
+
+    function applySM2(id, q) {
+      const next = previewSM2(getSM2(id), q);
+      const now = Date.now();
+      next.due = next.interval === 0 ? now : now + next.interval * 86400000;
+      state.sm2[id] = next;
+
+      const today = getTodayStr();
+      if (state.dailyDate !== today) { state.dailyDate = today; state.dailyCount = 0; }
+      state.dailyCount += 1;
+      if (state.lastStudyDate !== today) {
+        const yd = new Date(now - 86400000);
+        const yStr = yd.getFullYear() + "-" + String(yd.getMonth() + 1).padStart(2, "0") + "-" + String(yd.getDate()).padStart(2, "0");
+        state.streak = state.lastStudyDate === yStr ? state.streak + 1 : 1;
+        state.lastStudyDate = today;
+      }
+      saveState();
+    }
+
+    /* ==========================================================================
+       3. HELPERS, NAVIGATION & MODALS
+       ========================================================================== */
+    let activeView = "desk";
+
+    function switchView(v) {
+      activeView = v;
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(el => el.classList.toggle("active", el.dataset.view === v));
+      document.getElementById("view-" + v).classList.add("active");
+      if (v === "desk") renderDesk();
+      if (v === "dojo") { renderDojoEma(); if (!dojoCurrent) nextDojoQuestion(); }
+      if (v === "cards") { updateParlorHud(); if (fcQueue.length === 0) buildFlashcardSession(); }
+      if (v === "library") renderLibrary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.remove("show"), 2700);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    /* ==========================================================================
+       4. TAB 1: STUDY DESK (CAT, TEA CUP, BOOK STACK, POMODORO, PASTEL IPOD)
+       ========================================================================== */
+    function renderDesk() {
+      const all = getAllTerms();
+      const now = Date.now();
+      let mastered = 0, due = 0;
+      all.forEach(t => {
+        if (getMasteryStatus(t.id) === "mastered") mastered++;
+        const r = state.sm2[t.id];
+        if (r && r.due <= now) due++;
+      });
+
+      document.getElementById("deskMiniStats").textContent = "Goal: " + state.dailyCount + "/" + DAILY_GOAL + " :: Streak: " + state.streak + "d";
+      document.getElementById("stackDue").textContent = due + " due";
+      document.getElementById("stackMastered").textContent = mastered;
+      document.getElementById("stackKi").textContent = state.dojoKi + " ki";
+      document.getElementById("stackBeans").textContent = state.beans;
+      document.getElementById("teaStatus").textContent = "Cups today: " + state.teaCups + (state.teaSipLevel > 0 ? " :: Tap to sip" : " :: Tap to refill");
+      document.getElementById("teaSurface").setAttribute("fill", state.teaSipLevel > 0 ? "#E69AA8" : "#F3E8E2");
+      document.getElementById("teaSteam").style.opacity = state.teaSipLevel > 0 ? "1" : "0.18";
+
+      const sp = document.getElementById("catSpeech");
+      if (state.dailyCount >= DAILY_GOAL) sp.textContent = "(づ｡◕‿‿◕｡)づ daily goal reached! Purr-fect studio session!";
+      else if (due > 0) sp.textContent = "(=^･ω･^=) " + due + " due cards are warmed up and waiting on your desk.";
+      else sp.textContent = "(=^･ω･^=) welcome back! Sip some tea and pick a study tab below.";
+    }
+
+    function sipTea() {
+      if (state.teaSipLevel > 1) {
+        state.teaSipLevel -= 1;
+        showToast("(*^-^*) *sip* warm strawberry tea!");
+      } else if (state.teaSipLevel === 1) {
+        state.teaSipLevel = 0;
+        state.teaCups += 1;
+        showToast("(´｡• ᵕ •｡`) finished cup #" + state.teaCups + "! Tap again to refill.");
+      } else {
+        state.teaSipLevel = 4;
+        showToast("(づ｡◕‿‿◕｡)づ freshly poured a warm new cup!");
+      }
+      saveState();
+      renderDesk();
+    }
+
+    function launchDeck(filter) {
+      document.getElementById("fcFilterSelect").value = filter;
+      buildFlashcardSession();
+      switchView("cards");
+    }
+
+    // Tea-Time Pomodoro Timer
+    let pomoMins = 15, pomoSec = 15 * 60, pomoRunning = false, pomoHandle = null;
+    function updatePomo() {
+      const m = Math.floor(pomoSec / 60), s = pomoSec % 60;
+      document.getElementById("pomoDisplay").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      document.getElementById("pomoToggleBtn").textContent = pomoRunning ? "Pause" : "Start";
+    }
+    function setPomoMinutes(m) {
+      clearInterval(pomoHandle); pomoRunning = false;
+      pomoMins = m; pomoSec = m * 60;
+      updatePomo();
+    }
+    function togglePomo() {
+      if (pomoRunning) { clearInterval(pomoHandle); pomoRunning = false; }
+      else {
+        pomoRunning = true;
+        pomoHandle = setInterval(() => {
+          if (pomoSec > 0) { pomoSec--; updatePomo(); }
+          else { clearInterval(pomoHandle); pomoRunning = false; updatePomo(); showToast("(=^･ω･^=) tea timer finished! Take a gentle stretch."); }
+        }, 1000);
+      }
+      updatePomo();
+    }
+    function resetPomo() { setPomoMinutes(pomoMins); }
+
+    // Pastel iPod Classic (Web Audio API)
+    const IPOD_TRACKS = [
+      { id: "rain", title: "Soft Sakura Rain", freq: 920, gain: 0.08 },
+      { id: "vinyl", title: "Midnight Tea Vinyl", freq: 440, gain: 0.11 },
+      { id: "purr", title: "Cat Purr Lo-Fi", freq: 180, gain: 0.14 },
+      { id: "fire", title: "Library Fireplace", freq: 580, gain: 0.09 }
+    ];
+    let ipodIdx = 0, ipodPlaying = false, ipodVolIdx = 1, audioCtx = null, ipodNodes = [], eqTimer = null;
+    const VOL_STEPS = [0.35, 0.7, 1.0];
+
+    function stopIpodAudio() {
+      ipodNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+      ipodNodes = [];
+      clearInterval(eqTimer);
+      document.getElementById("ipodEq").textContent = "_ _ _ _ _";
+    }
+
+    function startIpodAudio() {
+      stopIpodAudio();
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const tr = IPOD_TRACKS[ipodIdx];
+        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < data.length; i++) {
+          const w = Math.random() * 2 - 1;
+          data[i] = (last + 0.02 * w) / 1.02;
+          last = data[i];
+          data[i] *= tr.id === "purr" ? 2.4 : 1.6;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = tr.freq;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = tr.gain * VOL_STEPS[ipodVolIdx];
+
+        src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+        src.start();
+        ipodNodes.push(src, filter, gain);
+
+        const bars = ["_", ".", "-", "=", "H"];
+        eqTimer = setInterval(() => {
+          let out = "";
+          for (let i = 0; i < 5; i++) out += bars[Math.floor(Math.random() * bars.length)] + " ";
+          document.getElementById("ipodEq").textContent = out.trim();
+        }, 280);
+      } catch (e) {
+        showToast("(｡•́‿•̀｡) tap Play once more to enable audio.");
+      }
+    }
+
+    function renderIpodUI() {
+      document.getElementById("ipodTrackTitle").textContent = IPOD_TRACKS[ipodIdx].title;
+      document.getElementById("ipodTrackIndex").textContent = (ipodIdx + 1) + " / " + IPOD_TRACKS.length;
+      document.getElementById("ipodStateLabel").textContent = ipodPlaying ? "PLAYING" : "PAUSED";
+      document.getElementById("ipodVol").textContent = "VOL " + Math.round(VOL_STEPS[ipodVolIdx] * 100) + "%";
+    }
+    function ipodTogglePlay() {
+      ipodPlaying = !ipodPlaying;
+      if (ipodPlaying) startIpodAudio(); else stopIpodAudio();
+      renderIpodUI();
+    }
+    function ipodNext() {
+      ipodIdx = (ipodIdx + 1) % IPOD_TRACKS.length;
+      if (ipodPlaying) startIpodAudio();
+      renderIpodUI();
+    }
+    function ipodPrev() {
+      ipodIdx = (ipodIdx - 1 + IPOD_TRACKS.length) % IPOD_TRACKS.length;
+      if (ipodPlaying) startIpodAudio();
+      renderIpodUI();
+    }
+    function ipodCycleVol() {
+      ipodVolIdx = (ipodVolIdx + 1) % VOL_STEPS.length;
+      if (ipodPlaying) startIpodAudio();
+      renderIpodUI();
+    }
+
+    /* ==========================================================================
+       5. TAB 2: CLASS DOJO (RANKS, CLOZE, TYPE-IT, MEDITATION BELL)
+       ========================================================================== */
+    const DOJO_RANKS = [
+      { min: 0,   name: "Wanderer" },
+      { min: 40,  name: "Bamboo Apprentice" },
+      { min: 120, name: "Paper Samurai" },
+      { min: 260, name: "Blossom Ronin" },
+      { min: 500, name: "Grandmaster of Calm" }
+    ];
+    let dojoMode = "cloze", dojoCurrent = null, dojoAnswered = false;
+
+    function getDojoRank(ki) {
+      let r = DOJO_RANKS[0].name;
+      DOJO_RANKS.forEach(item => { if (ki >= item.min) r = item.name; });
+      return r;
+    }
+    function renderDojoEma() {
+      document.getElementById("dojoRankName").textContent = getDojoRank(state.dojoKi);
+      document.getElementById("emaKi").textContent = state.dojoKi;
+      document.getElementById("emaStreak").textContent = state.dojoStreak;
+      document.getElementById("emaHits").textContent = state.dojoHits;
+      const acc = state.dojoTotal > 0 ? Math.round((state.dojoHits / state.dojoTotal) * 100) : 100;
+      document.getElementById("emaAcc").textContent = acc + "%";
+    }
+    function ringMeditationBell() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = "sine"; osc.frequency.value = 528;
+        const now = audioCtx.currentTime;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 3.1);
+        showToast("(´｡• ᵕ •｡`) breathe in... breathe out...");
+      } catch (e) {}
+    }
+    function setDojoMode(m) {
+      dojoMode = m;
+      document.getElementById("dojoModeCloze").classList.toggle("active", m === "cloze");
+      document.getElementById("dojoModeType").classList.toggle("active", m === "type");
+      nextDojoQuestion();
+    }
+    function blankPrompt(prompt, term) {
+      const clean = term.replace(/\s*\(.*?\)\s*/g, "").trim();
+      let out = prompt;
+      for (const p of [term, clean]) {
+        if (!p) continue;
+        const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(esc, "i");
+        if (re.test(out)) return out.replace(re, "__________");
+      }
+      return out + "  [ __________ ]";
+    }
+    function nextDojoQuestion() {
+      const all = getAllTerms();
+      dojoCurrent = all[Math.floor(Math.random() * all.length)];
+      dojoAnswered = false;
+      const ch = getChapter(dojoCurrent.catId);
+      document.getElementById("dojoCatStamp").textContent = "SHELF " + ch.roman + " :: " + ch.title;
+      document.getElementById("dojoMeaning").textContent = dojoCurrent.meaning;
+      document.getElementById("dojoPromptText").textContent = blankPrompt(dojoCurrent.prompt, dojoCurrent.term);
+      document.getElementById("dojoFeedback").style.display = "none";
+      document.getElementById("dojoHintBox").style.display = "none";
+
+      const chBox = document.getElementById("dojoChoices"), tWrap = document.getElementById("dojoTypeWrap");
+      if (dojoMode === "cloze") {
+        document.getElementById("dojoModeLabel").textContent = "Scroll of Recall :: Pick the term";
+        chBox.style.display = "grid"; tWrap.style.display = "none";
+        const opts = shuffle([dojoCurrent].concat(shuffle(all.filter(x => x.id !== dojoCurrent.id)).slice(0, 3)));
+        chBox.innerHTML = "";
+        opts.forEach(o => {
+          const b = document.createElement("button");
+          b.className = "choice-btn";
+          b.textContent = o.term;
+          b.onclick = () => resolveDojo(o.id === dojoCurrent.id, b);
+          chBox.appendChild(b);
+        });
+      } else {
+        document.getElementById("dojoModeLabel").textContent = "Blade of Precision :: Type the term";
+        chBox.style.display = "none"; tWrap.style.display = "block";
+        const inp = document.getElementById("dojoTypeInput"); inp.value = ""; inp.focus();
+      }
+    }
+    function resolveDojo(ok, btn) {
+      if (dojoAnswered) return;
+      dojoAnswered = true;
+      state.dojoTotal += 1;
+      if (btn) {
+        document.querySelectorAll(".choice-btn").forEach(b => {
+          b.disabled = true;
+          if (b.textContent === dojoCurrent.term) b.classList.add("correct");
+        });
+        if (!ok) btn.classList.add("wrong");
+      }
+      if (ok) {
+        state.dojoHits += 1; state.dojoStreak += 1; state.dojoKi += 10 + Math.min(20, state.dojoStreak * 2);
+        applySM2(dojoCurrent.id, 3);
+      } else {
+        state.dojoStreak = 0;
+        applySM2(dojoCurrent.id, 1);
+      }
+      saveState(); renderDojoEma();
+      const fb = document.getElementById("dojoFeedback");
+      fb.style.display = "block";
+      fb.style.background = ok ? "var(--tag-mast-bg)" : "#FCEAEA";
+      fb.style.borderColor = ok ? "var(--accent-sage)" : "#DCA8A8";
+      fb.style.color = ok ? "var(--tag-mast-ink)" : "#8A3F47";
+      fb.innerHTML = '<strong>' + escapeHtml(ok ? "(๑•̀ㅂ•́)و✧ clean strike! +Focus Ki" : "(｡•́‿•̀｡) scroll answer: " + dojoCurrent.term) + '</strong>' +
+        '<div style="margin-top:8px;"><button class="btn btn-sm" onclick="nextDojoQuestion()">Next Scroll -&gt;</button></div>';
+    }
+    function normAns(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    function checkDojoTyped() {
+      if (dojoAnswered || !dojoCurrent) return;
+      const val = document.getElementById("dojoTypeInput").value.trim();
+      if (!val) return;
+      const u = normAns(val), f = normAns(dojoCurrent.term), b = normAns(dojoCurrent.term.replace(/\s*\(.*?\)\s*/g, ""));
+      resolveDojo(u === f || u === b || (u.length >= 5 && f.includes(u)), null);
+    }
+    function showDojoHint() {
+      if (!dojoCurrent) return;
+      document.getElementById("dojoHintText").textContent = "Starts with: " + dojoCurrent.term.slice(0, 4) + "...";
+      document.getElementById("dojoHintBox").style.display = "block";
+    }
+    function revealDojoAnswer() { if (!dojoAnswered) resolveDojo(false, null); }
+
+    /* ==========================================================================
+       6. TAB 3: FLASHCARDS (PLAYING CARDS & TEA BEANS WAGER)
+       ========================================================================== */
+    let fcQueue = [], fcIndex = 0, fcRevealed = false, fcReverse = false, fcReviewed = 0, fcAgain = 0, activeWager = 0;
+
+    function populateSelects() {
+      const fcSel = document.getElementById("fcFilterSelect");
+      const lexSel = document.getElementById("lexShelfSelect");
+      const newCat = document.getElementById("newCat");
+
+      fcSel.innerHTML =
+        '<option value="daily">Daily Mix (Due + Fresh)</option>' +
+        '<option value="all">All 14 Shelves</option>' +
+        '<option value="ai_engine">New AI &amp; Engine (Ch 12-14)</option>' +
+        '<option value="starred">[*] Starred Cheat Sheet</option>';
+      lexSel.innerHTML = '<option value="all">All 14 Shelves</option>';
+      newCat.innerHTML = "";
+
+      CHAPTERS.forEach(c => {
+        const lbl = "Shelf " + c.roman + ": " + c.title;
+        fcSel.innerHTML += '<option value="cat-' + c.id + '">' + escapeHtml(lbl) + '</option>';
+        lexSel.innerHTML += '<option value="' + c.id + '">' + escapeHtml(lbl) + '</option>';
+        newCat.innerHTML += '<option value="' + c.id + '">' + escapeHtml(lbl) + '</option>';
+      });
+    }
+
+    function updateParlorHud() {
+      if (state.beans < 5) {
+        state.beans = 100;
+        saveState();
+        showToast("(=^･ω･^=) Study Cat refilled your jar with 100 Tea Beans!");
+      }
+      document.getElementById("teaBeansVal").textContent = state.beans;
+      const mult = state.beanStreak >= 5 ? "x2.0" : (state.beanStreak >= 2 ? "x1.5" : "x1.0");
+      document.getElementById("beanMultLabel").textContent = mult;
+    }
+
+    function setWager(w) {
+      activeWager = w;
+      document.querySelectorAll("#wagerButtons .pill-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.wager, 10) === w));
+    }
+
+    function dealLuckyHand() {
+      document.getElementById("luckyHand").classList.add("open");
+      showToast("(づ｡◕‿‿◕｡)づ pick one mystery card from the hand!");
+    }
+
+    function pickLuckyCard() {
+      document.getElementById("luckyHand").classList.remove("open");
+      const all = getAllTerms();
+      const pick = all[Math.floor(Math.random() * all.length)];
+      fcQueue = [pick].concat(fcQueue);
+      fcIndex = 0;
+      state.beans += 5;
+      saveState(); updateParlorHud();
+      showToast("(*^-^*) lucky draw! +5 bonus Tea Beans!");
+      renderFlashcard();
+    }
+
+    function buildFlashcardSession() {
+      const f = document.getElementById("fcFilterSelect").value || "daily";
+      const sz = document.getElementById("fcSizeSelect").value || "15";
+      const all = getAllTerms(), now = Date.now();
+      let pool = [];
+      if (f === "daily") {
+        pool = shuffle(all.filter(t => state.sm2[t.id] && state.sm2[t.id].due <= now))
+          .concat(shuffle(all.filter(t => !state.sm2[t.id])))
+          .concat(shuffle(all.filter(t => state.sm2[t.id] && state.sm2[t.id].due > now)));
+      } else if (f === "all") pool = shuffle(all);
+      else if (f === "ai_engine") pool = shuffle(all.filter(t => t.catId >= 12));
+      else if (f === "starred") pool = shuffle(all.filter(t => state.starred[t.id]));
+      else if (f.startsWith("cat-")) pool = shuffle(all.filter(t => t.catId === parseInt(f.replace("cat-", ""), 10)));
+
+      if (sz !== "all") pool = pool.slice(0, parseInt(sz, 10));
+      fcQueue = pool; fcIndex = 0; fcReviewed = 0; fcAgain = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const front = document.getElementById("fcFrontFace");
+      const back = document.getElementById("fcBackFace");
+      const comp = document.getElementById("fcCompleteFace");
+      const panel = document.getElementById("fcActionPanel");
+
+      front.classList.remove("active"); back.classList.remove("active");
+      comp.classList.remove("active"); panel.classList.remove("visible");
+      fcRevealed = false;
+
+      if (fcQueue.length === 0 || fcIndex >= fcQueue.length) {
+        comp.classList.add("active");
+        document.getElementById("fcCounter").textContent = fcQueue.length ? "Done!" : "0 cards";
+        document.getElementById("fcSessionStats").textContent = "Reviewed: " + fcReviewed + " :: Again: " + fcAgain;
+        document.getElementById("fcCompleteSummary").textContent = fcQueue.length
+          ? "Reviewed " + fcReviewed + " cards! Tea Beans bankroll: " + state.beans + "."
+          : "No cards match this deck yet — try starring a few terms or picking Daily Mix.";
+        return;
+      }
+
+      const card = fcQueue[fcIndex], ch = getChapter(card.catId);
+      const st = getMasteryStatus(card.id).toUpperCase();
+      const isStar = !!state.starred[card.id];
+
+      document.getElementById("fcCounter").textContent = "Card " + (fcIndex + 1) + " of " + fcQueue.length;
+      document.getElementById("fcSessionStats").textContent = "Reviewed: " + fcReviewed + " :: Again: " + fcAgain;
+      document.getElementById("fcSuitTop").textContent = ch.suit + " :: SHELF " + ch.roman;
+      document.getElementById("fcSuitBack").textContent = ch.suit + " :: SHELF " + ch.roman;
+      document.getElementById("fcSuitBottom").textContent = "SHELF " + ch.roman + " :: " + ch.suit;
+      document.getElementById("fcFrontMastery").textContent = st;
+      document.getElementById("fcFrontMastery").className = "stamp " + (st === "MASTERED" ? "stamp-mast" : (st === "LEARNING" ? "stamp-learn" : "stamp-new"));
+
+      const stText = isStar ? "[*] Starred" : "[ ] Star";
+      document.getElementById("fcFrontStarBtn").textContent = stText;
+      document.getElementById("fcBackStarBtn").textContent = stText;
+      document.getElementById("fcFrontStarBtn").classList.toggle("active", isStar);
+      document.getElementById("fcBackStarBtn").classList.toggle("active", isStar);
+
+      if (fcReverse) {
+        document.getElementById("fcFrontHintLabel").textContent = "Reverse Recall :: Name the exact term";
+        document.getElementById("fcFrontTerm").style.display = "none";
+        document.getElementById("fcReverseClue").style.display = "block";
+        document.getElementById("fcReverseClue").textContent = card.meaning;
+      } else {
+        document.getElementById("fcFrontHintLabel").textContent = "Recall the meaning & prompt";
+        document.getElementById("fcFrontTerm").style.display = "block";
+        document.getElementById("fcFrontTerm").textContent = card.term;
+        document.getElementById("fcReverseClue").style.display = "none";
+      }
+
+      document.getElementById("fcHintWrap").style.display = "none";
+      document.getElementById("fcBackTerm").textContent = card.term;
+      document.getElementById("fcBackMeaning").textContent = card.meaning;
+      document.getElementById("fcBackPrompt").textContent = card.prompt;
+      document.getElementById("fcPersonalNote").value = state.notes[card.id] || "";
+
+      const rec = getSM2(card.id);
+      document.getElementById("intAgain").textContent = "This round";
+      document.getElementById("intHard").textContent = previewSM2(rec, 2).interval + "d";
+      document.getElementById("intGood").textContent = previewSM2(rec, 3).interval + "d";
+      document.getElementById("intEasy").textContent = previewSM2(rec, 4).interval + "d";
+
+      front.classList.add("active");
+    }
+
+    function revealCardBack() {
+      if (fcIndex >= fcQueue.length) return;
+      fcRevealed = true;
+      document.getElementById("fcFrontFace").classList.remove("active");
+      document.getElementById("fcBackFace").classList.add("active");
+      document.getElementById("fcActionPanel").classList.add("visible");
+    }
+    function showCardFront() {
+      if (fcIndex >= fcQueue.length) return;
+      fcRevealed = false;
+      document.getElementById("fcBackFace").classList.remove("active");
+      document.getElementById("fcActionPanel").classList.remove("visible");
+      document.getElementById("fcFrontFace").classList.add("active");
+    }
+    function toggleRecallDir() {
+      fcReverse = !fcReverse;
+      document.getElementById("fcDirBtn").textContent = fcReverse ? "Prompt -> Term" : "Term -> Meaning";
+      renderFlashcard();
+    }
+    function showFlashcardHint() {
+      const c = fcQueue[fcIndex]; if (!c) return;
+      document.getElementById("fcHintText").textContent = fcReverse ? ("Starts with: " + c.term.slice(0, 4) + "...") : ("Prompt clue: " + c.prompt.slice(0, 56) + "...");
+      document.getElementById("fcHintWrap").style.display = "inline-flex";
+    }
+    function toggleCurrentStar() {
+      const c = fcQueue[fcIndex]; if (!c) return;
+      if (state.starred[c.id]) delete state.starred[c.id]; else state.starred[c.id] = true;
+      saveState();
+      const s = !!state.starred[c.id], txt = s ? "[*] Starred" : "[ ] Star";
+      document.getElementById("fcFrontStarBtn").textContent = txt;
+      document.getElementById("fcBackStarBtn").textContent = txt;
+      document.getElementById("fcFrontStarBtn").classList.toggle("active", s);
+      document.getElementById("fcBackStarBtn").classList.toggle("active", s);
+      showToast(s ? "Pinned to Starred Notes!" : "Unpinned from Starred.");
+    }
+    function copyCurrentPrompt() {
+      const c = fcQueue[fcIndex]; if (!c) return;
+      copyText(c.prompt.replace(/^"|"$/g, ""));
+      showToast("Prompt copied for Antigravity!");
+    }
+    function saveCurrentNote(val) {
+      const c = fcQueue[fcIndex]; if (!c) return;
+      if (val.trim()) state.notes[c.id] = val; else delete state.notes[c.id];
+      saveState();
+    }
+    function rateCurrentCard(q) {
+      const c = fcQueue[fcIndex]; if (!c) return;
+      applySM2(c.id, q);
+      fcReviewed += 1;
+
+      if (q >= 3) {
+        state.beanStreak += 1;
+        const mult = state.beanStreak >= 5 ? 2 : (state.beanStreak >= 2 ? 1.5 : 1);
+        const bonus = q === 4 ? Math.round((activeWager + 2) * mult) : Math.round(activeWager * mult);
+        if (bonus > 0) {
+          state.beans += bonus;
+          showToast("(๑•̀ㅂ•́)و✧ +" + bonus + " Tea Beans!");
+        }
+      } else if (q === 1) {
+        fcAgain += 1;
+        fcQueue.push(c);
+        state.beanStreak = 0;
+        if (activeWager > 0) {
+          state.beans = Math.max(0, state.beans - Math.round(activeWager / 2));
+          showToast("(｡•́‿•̀｡) kept half your beans in the jar — try again soon!");
+        }
+      }
+      saveState(); updateParlorHud();
+      fcIndex += 1;
+      renderFlashcard();
+    }
+
+    /* ==========================================================================
+       7. TAB 4: FULL LEXICON (GRAND ARCHIVE SHELVES)
+       ========================================================================== */
+    let lexFilter = "all";
+    function setLexFilter(f) {
+      lexFilter = f;
+      document.querySelectorAll("#lexFilters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f));
+      renderLibrary();
+    }
+    function renderLibrary() {
+      const q = (document.getElementById("lexSearch").value || "").toLowerCase().trim();
+      const shelfVal = document.getElementById("lexShelfSelect").value || "all";
+      const all = getAllTerms();
+      const filtered = all.filter(t => {
+        if (shelfVal !== "all" && String(t.catId) !== shelfVal) return false;
+        const st = getMasteryStatus(t.id);
+        if (lexFilter === "starred" && !state.starred[t.id]) return false;
+        if (lexFilter !== "all" && lexFilter !== "starred" && st !== lexFilter) return false;
+        if (q) {
+          const n = (state.notes[t.id] || "").toLowerCase();
+          return t.term.toLowerCase().includes(q) || t.meaning.toLowerCase().includes(q) || t.prompt.toLowerCase().includes(q) || n.includes(q);
+        }
+        return true;
+      });
+      document.getElementById("lexTotalStamp").textContent = filtered.length + " / " + all.length + " VOLUMES";
+      const container = document.getElementById("libraryShelves");
+      container.innerHTML = "";
+
+      CHAPTERS.forEach(ch => {
+        const items = filtered.filter(t => t.catId === ch.id);
+        if (!items.length) return;
+        const hdr = document.createElement("div");
+        hdr.className = "shelf-header";
+        hdr.innerHTML = '<span>SHELF ' + ch.roman + ' :: ' + escapeHtml(ch.title.toUpperCase()) + '</span><span>' + items.length + ' vol.</span>';
+        container.appendChild(hdr);
+
+        const grid = document.createElement("div");
+        grid.className = "archive-grid";
+        items.forEach(t => {
+          const st = getMasteryStatus(t.id);
+          const isStar = !!state.starred[t.id];
+          const note = state.notes[t.id] || "";
+          const el = document.createElement("div");
+          el.className = "archive-card";
+          el.innerHTML =
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;">' +
+                '<span class="stamp ' + (st === "mastered" ? "stamp-mast" : (st === "learning" ? "stamp-learn" : "stamp-new")) + '">[' + st.toUpperCase() + ']</span>' +
+                '<button class="pill-btn ' + (isStar ? "active" : "") + '" style="padding:2px 8px;font-size:0.7rem;" onclick="toggleLexStar(\'' + t.id + '\')">' + (isStar ? "[*]" : "[ ]") + '</button>' +
+              '</div>' +
+              '<div style="font-family:var(--font-serif);font-size:1.06rem;font-weight:700;margin-bottom:5px;">' + escapeHtml(t.term) + '</div>' +
+              '<div style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:8px;">' + escapeHtml(t.meaning) + '</div>' +
+              '<div style="font-family:var(--font-serif);font-style:italic;font-size:0.8rem;background:var(--surface-petal);padding:8px 10px;border-radius:9px;border-left:3px solid var(--accent-rose);">' + escapeHtml(t.prompt) + '</div>' +
+              (note ? '<div style="font-size:0.78rem;color:var(--tag-mast-ink);margin-top:6px;"><strong>Note:</strong> ' + escapeHtml(note) + '</div>' : '') +
+            '</div>' +
+            '<div style="text-align:right;"><button class="btn btn-sm" onclick="copyLexPrompt(\'' + t.id + '\')">[ Copy Prompt ]</button></div>';
+          grid.appendChild(el);
+        });
+        container.appendChild(grid);
+      });
+    }
+
+    function toggleLexStar(id) {
+      if (state.starred[id]) delete state.starred[id]; else state.starred[id] = true;
+      saveState(); renderLibrary();
+    }
+    function copyLexPrompt(id) {
+      const t = getAllTerms().find(x => x.id === id);
+      if (t) { copyText(t.prompt.replace(/^"|"$/g, "")); showToast("Prompt copied!"); }
+    }
+    function saveNewTerm() {
+      const catId = parseInt(document.getElementById("newCat").value, 10) || 1;
+      const term = document.getElementById("newTerm").value.trim();
+      const meaning = document.getElementById("newMeaning").value.trim();
+      const prompt = document.getElementById("newPrompt").value.trim() || ("\"Apply " + term + " cleanly.\"");
+      if (!term || !meaning) { showToast("Please fill in Term and Meaning."); return; }
+      state.customTerms.push({ id: "custom-" + Date.now(), catId, term, meaning, prompt: prompt.startsWith("\"") ? prompt : ("\"" + prompt + "\"") });
+      saveState();
+      document.getElementById("newTerm").value = "";
+      document.getElementById("newMeaning").value = "";
+      document.getElementById("newPrompt").value = "";
+      closeModal("addModal");
+      renderDesk(); renderLibrary();
+      showToast("Shelved \"" + term + "\" in the library!");
+    }
+
+    /* ==========================================================================
+       8. EXPORTS, BACKUP & PWA INSTALL
+       ========================================================================== */
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function buildDictionaryMD() {
+      const all = getAllTerms();
+      let md = "# Blossom Study Desk — Studio Lexicon\n\n";
+      CHAPTERS.forEach(ch => {
+        const rows = all.filter(t => t.catId === ch.id);
+        if (!rows.length) return;
+        md += "## Shelf " + ch.roman + ": " + ch.title + "\n\n| Term | Meaning | Prompt |\n| :--- | :--- | :--- |\n";
+        rows.forEach(r => {
+          const note = state.notes[r.id] ? " (Note: " + state.notes[r.id] + ")" : "";
+          md += "| " + r.term.replace(/\|/g, "/") + " | " + (r.meaning + note).replace(/\|/g, "/") + " | " + r.prompt.replace(/\|/g, "/") + " |\n";
+        });
+        md += "\n";
+      });
+      return md;
+    }
+    function copyDictionaryMD() { copyText(buildDictionaryMD()); showToast("DICTIONARY.md copied!"); }
+    function downloadDictionaryMD() { downloadFile("DICTIONARY.md", buildDictionaryMD(), "text/markdown;charset=utf-8"); showToast("Downloaded DICTIONARY.md!"); }
+    function downloadProgressJSON() { downloadFile("blossom-lexicon-progress.json", JSON.stringify(state, null, 2), "application/json"); showToast("Progress backup saved!"); }
+    function downloadAppHTML() {
+      closeModal("installModal");
+      setTimeout(() => {
+        downloadFile("index.html", "<!DOCTYPE html>\n" + document.documentElement.outerHTML, "text/html;charset=utf-8");
+        showToast("Downloaded index.html!");
+      }, 60);
+    }
+    function importProgressJSON(ev) {
+      const file = ev.target.files && ev.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = Object.assign(defaultState(), JSON.parse(r.result));
+          saveState(); renderDesk(); renderLibrary(); updateParlorHud(); renderDojoEma();
+          closeModal("installModal");
+          showToast("Progress restored!");
+        } catch (e) { showToast("Invalid JSON backup."); }
+      };
+      r.readAsText(file);
+    }
+
+    function initPetals() {
+      const layer = document.getElementById("petalLayer");
+      layer.innerHTML = "";
+      document.getElementById("petalBtn").classList.toggle("active", state.petalsOn);
+      if (!state.petalsOn) return;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "css-petal";
+        p.style.left = (Math.random() * 100) + "vw";
+        p.style.animationDuration = (10 + Math.random() * 8) + "s";
+        p.style.animationDelay = (-Math.random() * 14) + "s";
+        p.style.transform = "scale(" + (0.65 + Math.random() * 0.65) + ")";
+        layer.appendChild(p);
+      }
+    }
+    function togglePetals() { state.petalsOn = !state.petalsOn; saveState(); initPetals(); }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initPetals();
+      populateSelects();
+      renderIpodUI();
+      updatePomo();
+      renderDesk();
+      updateParlorHud();
+      renderDojoEma();
+    });
+  </script>
+
+</body></html>
