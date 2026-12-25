@@ -1,4 +1,4 @@
-const CACHE = 'blossom-lexicon-v1';
+const CACHE = 'blossom-lexicon-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {

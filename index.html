@@ -755,14 +755,27 @@
     .choice-btn.wrong { background: #FCEAEA; border-color: #DCA8A8; color: #8A3F47; }
 
     /* ==========================================================================
-       TAB 3: FLASHCARDS (PASTEL PLAYING CARDS & TEA BEAN WAGER LOUNGE)
+       TAB 3: FLASHCARDS (PASTEL FANNED PLAYING CARDS & TEA BEAN WAGER LOUNGE)
        ========================================================================== */
+    #view-cards .select-wrap { min-width: 0; }
+    #view-cards .select-wrap select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 26px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .parlor-table {
-      background: linear-gradient(155deg, #FCEBEF 0%, #F7DDE3 100%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 252, 248, 0.65) 0%, transparent 48%),
+        linear-gradient(155deg, #FCEBEF 0%, #F7DDE3 100%);
       border: 2px solid var(--border-gold);
       border-radius: 24px;
-      padding: 18px 16px 22px;
+      padding: 18px 16px 32px;
       box-shadow: inset 0 2px 18px rgba(178, 87, 100, 0.08), var(--shadow-soft);
+      overflow-x: clip;
     }
     .parlor-hud {
       display: flex;
@@ -770,7 +783,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 252, 248, 0.88);
+      background: rgba(255, 252, 248, 0.9);
       border: 1.5px solid var(--border-gold);
       border-radius: var(--radius-md);
       padding: 10px 14px;
@@ -805,51 +818,247 @@
     }
     .mini-draw-card:hover { transform: translateY(-6px) rotate(-1deg); }
 
-    /* Illustrated Playing Card (Clean Stationary Switch) */
+    /* Ongoing Pastel Fanned Playing-Card Deck Stage */
     .fc-stage {
       max-width: 700px;
       margin: 0 auto;
     }
+    .fc-deck-stage {
+      position: relative;
+      padding: 10px 68px 54px 10px;
+      margin-bottom: 10px;
+      min-height: 426px;
+    }
+    .fc-fan-underlay {
+      position: absolute;
+      inset: 10px 68px 54px 10px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Shared Matte Pastel Linen Playing-Card Surface */
+    .pastel-card-linen {
+      background-color: var(--card-tint, #FBE6EA);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(132, 86, 94, 0.028) 0px,
+          rgba(132, 86, 94, 0.028) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 252, 248, 0.22) 0px,
+          rgba(255, 252, 248, 0.22) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        linear-gradient(155deg, rgba(255, 252, 248, 0.56) 0%, rgba(255, 252, 248, 0.1) 52%, rgba(212, 169, 134, 0.12) 100%);
+    }
+    .card-tint-blush    { --card-tint: #FBE6EA; --card-edge: #E6BCC6; --card-pip: #C25E6E; }
+    .card-tint-sage     { --card-tint: #E9F2E9; --card-edge: #BDD3C0; --card-pip: #4E785B; }
+    .card-tint-powder   { --card-tint: #E8F0F8; --card-edge: #BDD0E3; --card-pip: #557291; }
+    .card-tint-lavender { --card-tint: #EFE9F7; --card-edge: #CEBFE0; --card-pip: #7B5D96; }
+    .card-tint-peach    { --card-tint: #FCECE1; --card-edge: #E5C2A9; --card-pip: #B86D4B; }
+    .card-tint-butter   { --card-tint: #FDF2DA; --card-edge: #E3CB98; --card-pip: #9E732F; }
+
+    /* Fanned Upcoming Cards Peeking Out Behind Active Card */
+    .fan-ghost-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      border: 1.5px solid var(--card-edge, var(--border-gold));
+      box-shadow: 0 10px 22px rgba(132, 86, 94, 0.11), inset 0 0 0 5px rgba(255, 252, 248, 0.62);
+      transform-origin: 28% 88%;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      overflow: hidden;
+    }
+    .fan-ghost-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(223, 195, 151, 0.68);
+      pointer-events: none;
+    }
+    .fan-ghost-card[data-depth="1"] { z-index: 4; transform: translate3d(16px, 3px, 0) rotate(2.6deg); }
+    .fan-ghost-card[data-depth="2"] { z-index: 3; transform: translate3d(32px, 7px, 0) rotate(5.2deg); }
+    .fan-ghost-card[data-depth="3"] { z-index: 2; transform: translate3d(47px, 12px, 0) rotate(7.8deg); opacity: 0.94; }
+    .fan-ghost-card[data-depth="4"] { z-index: 1; transform: translate3d(60px, 17px, 0) rotate(10.2deg); opacity: 0.86; }
+    .fan-edge-index {
+      position: absolute;
+      top: 13px;
+      right: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--card-pip, var(--accent-rose-deep));
+    }
+    .fan-edge-index-bottom {
+      top: auto;
+      bottom: 13px;
+      transform: rotate(180deg);
+    }
+
+    /* Active Top Playing Card */
     .playing-card {
-      background: var(--surface-ivory);
+      position: relative;
+      z-index: 10;
       border: 2px solid var(--border-gold);
       border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 14px 28px rgba(132, 86, 94, 0.14);
-      margin-bottom: 14px;
+      padding: 12px;
+      box-shadow: 0 16px 32px rgba(132, 86, 94, 0.16), 0 2px 6px rgba(196, 154, 82, 0.18);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.22s ease;
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .playing-card.is-dealing-out {
+        transform: translate3d(-46px, -14px, 0) rotate(-6.5deg);
+        opacity: 0;
+      }
+      .playing-card.is-dealing-in {
+        animation: cardDealIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+    @keyframes cardDealIn {
+      from { transform: translate3d(18px, 4px, 0) rotate(2.4deg); opacity: 0.72; }
+      to   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
     }
     .playing-card-inner {
-      border: 1.5px solid var(--border-rose);
+      position: relative;
+      border: 1.5px solid var(--card-edge, var(--border-rose));
       border-radius: 15px;
-      padding: 18px;
-      min-height: 290px;
+      padding: 16px 18px;
+      min-height: 344px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(160deg, #FFFCF8 0%, #FFF7F4 100%);
+      background: rgba(255, 252, 248, 0.44);
+      overflow: hidden;
     }
-    .card-face { display: none; flex-direction: column; justify-content: space-between; min-height: 254px; gap: 12px; }
-    .card-face.active { display: flex; animation: softFade 0.2s ease; }
+    .playing-card.is-back-shown {
+      background-color: #FCE6EC;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 252, 248, 0.72) 0%, rgba(249, 217, 226, 0.65) 56%, rgba(235, 194, 206, 0.55) 100%);
+      border-color: #D5AF79;
+    }
+    .playing-card.is-back-shown .playing-card-inner {
+      border: 1.5px solid #D9B482;
+      background:
+        linear-gradient(135deg, rgba(255, 250, 244, 0.65) 0%, rgba(252, 229, 236, 0.52) 48%, rgba(244, 219, 184, 0.32) 100%);
+      box-shadow: inset 0 0 0 4px rgba(255, 252, 248, 0.78), inset 0 0 0 5.5px rgba(217, 179, 130, 0.62);
+    }
+
+    .card-face { display: none; flex-direction: column; justify-content: space-between; min-height: 310px; gap: 10px; position: relative; z-index: 2; }
+    .card-face.active { display: flex; }
+    @media (prefers-reduced-motion: no-preference) {
+      .card-face.active { animation: softFade 0.2s ease; }
+    }
+
+    /* Classic Serif Rank & Vector Suit Indices */
+    .card-corner-index {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      line-height: 1;
+      gap: 2px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--card-pip, var(--accent-rose-deep));
+      user-select: none;
+    }
+    .card-corner-rank { font-size: 1.18rem; letter-spacing: -0.02em; }
+    .card-corner-bottom {
+      transform: rotate(180deg);
+    }
+    .suit-svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+      fill: currentColor;
+    }
     .suit-corner {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-rose-deep);
+      color: var(--ink-secondary);
+      letter-spacing: 0.03em;
     }
+
+    /* Painterly White Kitten Deck Motif (Card Front) */
+    .kitten-emblem-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2px auto 6px;
+    }
+    .kitten-emblem-svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+      filter: drop-shadow(0 3px 6px rgba(132, 86, 94, 0.12));
+    }
+
     .fc-term-big {
       font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 3.4vw, 2.05rem);
+      font-size: clamp(1.38rem, 3.3vw, 2.02rem);
       font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.25;
+      color: #54393F;
+      line-height: 1.24;
       word-break: break-word;
     }
+
+    /* Ornate Rose-Gold Filigree Back Layers */
+    .filigree-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+    .filigree-corner {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      opacity: 0.92;
+    }
+    .filigree-corner.tl { top: 4px; left: 4px; }
+    .filigree-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .filigree-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .filigree-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+    .bouquet-watermark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 230px;
+      height: 230px;
+      transform: translate(-50%, -50%);
+      opacity: 0.24;
+    }
+    .back-reading-medallion {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 252, 248, 0.93);
+      border: 1.5px solid #DFC397;
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 6px 18px rgba(178, 118, 126, 0.12), inset 0 0 0 2px rgba(252, 232, 237, 0.65);
+    }
+
     .prompt-box {
       background: var(--surface-petal);
       border: 1.5px solid var(--border-rose);
       border-left: 4px solid var(--accent-rose);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
     }
     .prompt-box-head {
       display: flex;
@@ -867,11 +1076,11 @@
     .prompt-box-text {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 0.95rem;
-      color: var(--ink-primary);
+      font-size: 0.94rem;
+      color: #54393F;
     }
 
-    /* STATIONARY Rating & Note Panel (COMPLETELY OUTSIDE THE CARD) */
+    /* STATIONARY Rating & Note Panel (COMPLETELY OUTSIDE THE CARD STACK) */
     .fc-action-panel {
       display: none;
       background: var(--surface-ivory);
@@ -881,7 +1090,10 @@
       box-shadow: var(--shadow-soft);
       margin-bottom: 12px;
     }
-    .fc-action-panel.visible { display: block; animation: softFade 0.2s ease; }
+    .fc-action-panel.visible { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .fc-action-panel.visible { animation: softFade 0.2s ease; }
+    }
     .rate-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -903,6 +1115,25 @@
     .rate-btn.hard  { background: #FBE7EB; border-color: #E6C1C8; color: #5E3A42; }
     .rate-btn.good  { background: #FDF3DF; border-color: #E9CFA0; color: #7C5B1D; }
     .rate-btn.easy  { background: #EBF4EC; border-color: #BBD8BF; color: #365E40; }
+
+    @media (max-width: 560px) {
+      .fc-deck-stage {
+        padding: 8px 36px 38px 4px;
+        min-height: 390px;
+      }
+      .fc-fan-underlay {
+        inset: 8px 36px 38px 4px;
+      }
+      .fan-ghost-card[data-depth="1"] { transform: translate3d(10px, 2px, 0) rotate(2deg); }
+      .fan-ghost-card[data-depth="2"] { transform: translate3d(20px, 5px, 0) rotate(4deg); }
+      .fan-ghost-card[data-depth="3"] { transform: translate3d(29px, 9px, 0) rotate(6deg); }
+      .fan-ghost-card[data-depth="4"] { display: none; }
+      .fan-edge-index { right: 6px; font-size: 0.8rem; }
+      .playing-card { padding: 10px; }
+      .playing-card-inner { padding: 13px 13px; min-height: 326px; }
+      .kitten-emblem-svg { width: 64px; height: 64px; }
+      .rate-grid { grid-template-columns: repeat(2, 1fr); }
+    }
 
     /* ==========================================================================
        TAB 4: FULL LEXICON (HUGE OLD COZY GRAND LIBRARY)
@@ -1288,75 +1519,190 @@
           <div class="mini-draw-card" onclick="pickLuckyCard(2)">* :: MYSTERY III<br><span style="font-size:0.7rem;color:var(--ink-secondary);">tap to draw</span></div>
         </div>
 
-        <!-- Playing Card Stage -->
+        <!-- Ongoing Pastel Fanned Playing-Card Stage -->
         <div class="fc-stage">
           <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-secondary);margin-bottom:8px;padding:0 4px;">
             <span id="fcCounter">Card 1 of 15</span>
             <span id="fcSessionStats">Reviewed: 0 :: Again: 0</span>
           </div>
 
-          <div class="playing-card">
-            <div class="playing-card-inner">
-              <!-- FRONT FACE -->
-              <div class="card-face card-face-front active" id="fcFrontFace" onclick="revealCardBack()" style="cursor:pointer;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="suit-corner" id="fcSuitTop">&lt;3 :: I</span>
-                  <div style="display:flex;gap:6px;align-items:center;">
-                    <span class="stamp stamp-new" id="fcFrontMastery">NEW</span>
-                    <button class="pill-btn" id="fcFrontStarBtn" onclick="event.stopPropagation(); toggleCurrentStar()">[*] Star</button>
-                  </div>
-                </div>
+          <div class="fc-deck-stage" id="fcDeckStage">
+            <!-- Upcoming Pastel Linen Cards Fanned Behind Active Card -->
+            <div class="fc-fan-underlay" id="fcFanUnderlay" aria-hidden="true"></div>
 
-                <div style="text-align:center;margin:auto 0;padding:16px 6px;">
-                  <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);margin-bottom:10px;text-transform:uppercase;" id="fcFrontHintLabel">
-                    Recall the meaning &amp; prompt
-                  </div>
-                  <div class="fc-term-big" id="fcFrontTerm">Term</div>
-                  <div id="fcReverseClue" style="display:none;font-size:0.98rem;color:var(--ink-primary);max-width:50ch;margin:0 auto;"></div>
-                  <div id="fcHintWrap" style="display:none;margin-top:12px;">
-                    <span class="stamp stamp-learn" id="fcHintText" style="white-space:normal;"></span>
-                  </div>
-                </div>
-
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-sm" onclick="event.stopPropagation(); showFlashcardHint()">[?] Hint</button>
-                  <button class="btn btn-primary" onclick="event.stopPropagation(); revealCardBack()">[ Flip Card ]</button>
-                </div>
-              </div>
-
-              <!-- BACK FACE (NO blanket click-to-flip handler) -->
-              <div class="card-face" id="fcBackFace">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="suit-corner" id="fcSuitBack">&lt;3 :: I</span>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <button class="pill-btn" id="fcBackStarBtn" onclick="event.stopPropagation(); toggleCurrentStar()">[*] Star</button>
-                    <button class="pill-btn" onclick="event.stopPropagation(); showCardFront()">[ Flip to Front ]</button>
-                  </div>
-                </div>
-
-                <div>
-                  <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin-bottom:8px;" id="fcBackTerm">Term</h2>
-                  <p style="font-size:0.94rem;color:var(--ink-primary);margin-bottom:10px;" id="fcBackMeaning">Meaning</p>
-                  <div class="prompt-box">
-                    <div class="prompt-box-head">
-                      <span>How to Use in a Prompt</span>
-                      <button class="btn btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="event.stopPropagation(); copyCurrentPrompt()">[ Copy ]</button>
+            <div class="playing-card pastel-card-linen card-tint-blush" id="fcActiveCard">
+              <div class="playing-card-inner">
+                <!-- FRONT FACE (Pastel Linen + Classic Serif Indices + Painterly White Kitten Motif) -->
+                <div class="card-face card-face-front active" id="fcFrontFace" onclick="revealCardBack()" style="cursor:pointer;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div class="card-corner-index" id="fcFrontIndexTop" aria-hidden="true"></div>
+                      <span class="suit-corner" id="fcSuitTop">SHELF I</span>
                     </div>
-                    <div class="prompt-box-text" id="fcBackPrompt">"Prompt"</div>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                      <span class="stamp stamp-new" id="fcFrontMastery">NEW</span>
+                      <button class="pill-btn" id="fcFrontStarBtn" onclick="event.stopPropagation(); toggleCurrentStar()">[*] Star</button>
+                    </div>
+                  </div>
+
+                  <div style="text-align:center;margin:auto 0;padding:8px 8px 10px;">
+                    <div class="kitten-emblem-wrap" aria-hidden="true">
+                      <!-- Painterly White Kitten with Pink Neck Ribbon Deck Motif -->
+                      <svg class="kitten-emblem-svg" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <radialGradient id="kittenWash" cx="50%" cy="46%" r="48%">
+                            <stop offset="0%" stop-color="#FFFCF8" stop-opacity="0.95"></stop>
+                            <stop offset="72%" stop-color="#FCE4EA" stop-opacity="0.72"></stop>
+                            <stop offset="100%" stop-color="#F7D4DE" stop-opacity="0"></stop>
+                          </radialGradient>
+                          <linearGradient id="kittenFur" x1="20%" y1="10%" x2="85%" y2="90%">
+                            <stop offset="0%" stop-color="#FFFFFF"></stop>
+                            <stop offset="68%" stop-color="#FFF7F2"></stop>
+                            <stop offset="100%" stop-color="#F6E6E2"></stop>
+                          </linearGradient>
+                          <linearGradient id="pinkRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F4B2C2"></stop>
+                            <stop offset="100%" stop-color="#DA8197"></stop>
+                          </linearGradient>
+                        </defs>
+                        <circle cx="48" cy="48" r="44" fill="url(#kittenWash)"></circle>
+                        <circle cx="48" cy="48" r="38" fill="none" stroke="#DFC397" stroke-width="1.2" stroke-dasharray="2.5 3"></circle>
+                        <!-- Soft seated kitten body -->
+                        <ellipse cx="48" cy="68" rx="18" ry="15" fill="url(#kittenFur)" stroke="#D9B7BE" stroke-width="1.2"></ellipse>
+                        <!-- Fluffy curled tail -->
+                        <path d="M64 71 C74 70, 77 58, 70 54 C66 52, 62 56, 65 60" fill="none" stroke="#FFF9F5" stroke-width="5.5" stroke-linecap="round"></path>
+                        <path d="M64 71 C74 70, 77 58, 70 54 C66 52, 62 56, 65 60" fill="none" stroke="#DDBDC3" stroke-width="1.1" stroke-linecap="round"></path>
+                        <!-- Kitten ears -->
+                        <path d="M31 39 L27 20 L42 29 Z" fill="url(#kittenFur)" stroke="#D9B7BE" stroke-width="1.2" stroke-linejoin="round"></path>
+                        <path d="M65 39 L69 20 L54 29 Z" fill="url(#kittenFur)" stroke="#D9B7BE" stroke-width="1.2" stroke-linejoin="round"></path>
+                        <path d="M32 36 L30 24 L39 30 Z" fill="#F8CFD8"></path>
+                        <path d="M64 36 L66 24 L57 30 Z" fill="#F8CFD8"></path>
+                        <!-- Kitten head -->
+                        <ellipse cx="48" cy="41" rx="19" ry="16" fill="url(#kittenFur)" stroke="#D9B7BE" stroke-width="1.2"></ellipse>
+                        <!-- Soft blush cheeks -->
+                        <ellipse cx="36" cy="44.5" rx="4" ry="2.2" fill="#F7C5D0" opacity="0.72"></ellipse>
+                        <ellipse cx="60" cy="44.5" rx="4" ry="2.2" fill="#F7C5D0" opacity="0.72"></ellipse>
+                        <!-- Gentle eyes & nose in cocoa-plum -->
+                        <circle cx="40.5" cy="40" r="2.2" fill="#54393F"></circle>
+                        <circle cx="55.5" cy="40" r="2.2" fill="#54393F"></circle>
+                        <circle cx="41.2" cy="39.3" r="0.75" fill="#FFFCF8"></circle>
+                        <circle cx="56.2" cy="39.3" r="0.75" fill="#FFFCF8"></circle>
+                        <path d="M46.4 43.2 Q48 45.2 49.6 43.2 Z" fill="#D47E8F"></path>
+                        <path d="M44.5 46.2 Q46.5 48 48 46 Q49.5 48 51.5 46.2" fill="none" stroke="#8E666E" stroke-width="1.1" stroke-linecap="round"></path>
+                        <!-- Delicate whiskers -->
+                        <path d="M26 42 L33 43 M26 46 L33 45.5 M63 43 L70 42 M63 45.5 L70 46" stroke="#C5A3AA" stroke-width="0.9" stroke-linecap="round"></path>
+                        <!-- Pink silk neck ribbon & bow -->
+                        <path d="M34 54 Q48 59.5 62 54" fill="none" stroke="url(#pinkRibbon)" stroke-width="4" stroke-linecap="round"></path>
+                        <path d="M48 57 L40 52.5 C37.5 55.5 38.5 60.5 42 60 Z" fill="url(#pinkRibbon)" stroke="#C26B80" stroke-width="0.9"></path>
+                        <path d="M48 57 L56 52.5 C58.5 55.5 57.5 60.5 54 60 Z" fill="url(#pinkRibbon)" stroke="#C26B80" stroke-width="0.9"></path>
+                        <path d="M46.5 58.5 L42.5 68 M49.5 58.5 L53.5 68" stroke="#DA8197" stroke-width="2.1" stroke-linecap="round"></path>
+                        <circle cx="48" cy="57" r="2.6" fill="#FCE0E7" stroke="#C26B80" stroke-width="1"></circle>
+                      </svg>
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:0.69rem;color:var(--ink-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;" id="fcFrontHintLabel">
+                      Recall the meaning &amp; prompt
+                    </div>
+                    <div class="fc-term-big" id="fcFrontTerm">Term</div>
+                    <div id="fcReverseClue" style="display:none;font-size:0.98rem;color:#54393F;max-width:50ch;margin:0 auto;"></div>
+                    <div id="fcHintWrap" style="display:none;margin-top:11px;">
+                      <span class="stamp stamp-learn" id="fcHintText" style="white-space:normal;"></span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                      <button class="btn btn-sm" onclick="event.stopPropagation(); showFlashcardHint()">[?] Hint</button>
+                      <button class="btn btn-primary" onclick="event.stopPropagation(); revealCardBack()">[ Flip Card ]</button>
+                    </div>
+                    <div class="card-corner-index card-corner-bottom" id="fcFrontIndexBottom" aria-hidden="true"></div>
                   </div>
                 </div>
 
-                <div style="text-align:right;" class="suit-corner" id="fcSuitBottom">I :: &lt;3</div>
-              </div>
+                <!-- BACK FACE (Ornate Rose-Gold Baroque Filigree + Blush Hearts + Rose Bouquet Watermark) -->
+                <div class="card-face" id="fcBackFace">
+                  <div class="filigree-backdrop" aria-hidden="true">
+                    <!-- 4 Baroque Rose-Gold Scrollwork Corners with Nestled Blush Hearts -->
+                    <svg class="filigree-corner tl" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#E8C996"></stop>
+                          <stop offset="52%" stop-color="#CFA068"></stop>
+                          <stop offset="100%" stop-color="#DFB28F"></stop>
+                        </linearGradient>
+                      </defs>
+                      <path d="M5 56 C5 24, 10 10, 56 5" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.1" stroke-linecap="round"></path>
+                      <path d="M11 46 C11 26, 17 16, 46 11" fill="none" stroke="#DFC397" stroke-width="1.2" stroke-linecap="round"></path>
+                      <path d="M12 24 C18 24, 24 18, 24 12 C24 20, 30 22, 34 16" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.3" stroke-linecap="round"></path>
+                      <path d="M24 12 C20 22, 16 29, 10 34" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" stroke-linecap="round"></path>
+                      <!-- Nestled Blush Heart -->
+                      <path d="M18.5 22.8 C18.5 22.8 13.5 19.3 13.5 16.3 C13.5 14.5 14.9 13.4 16.4 13.4 C17.4 13.4 18.1 14 18.5 14.8 C18.9 14 19.6 13.4 20.6 13.4 C22.1 13.4 23.5 14.5 23.5 16.3 C23.5 19.3 18.5 22.8 18.5 22.8 Z" fill="#F4BBC8" stroke="#C9878F" stroke-width="0.9"></path>
+                    </svg>
+                    <svg class="filigree-corner tr" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5 56 C5 24, 10 10, 56 5" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.1" stroke-linecap="round"></path>
+                      <path d="M11 46 C11 26, 17 16, 46 11" fill="none" stroke="#DFC397" stroke-width="1.2" stroke-linecap="round"></path>
+                      <path d="M12 24 C18 24, 24 18, 24 12 C24 20, 30 22, 34 16" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.3" stroke-linecap="round"></path>
+                      <path d="M18.5 22.8 C18.5 22.8 13.5 19.3 13.5 16.3 C13.5 14.5 14.9 13.4 16.4 13.4 C17.4 13.4 18.1 14 18.5 14.8 C18.9 14 19.6 13.4 20.6 13.4 C22.1 13.4 23.5 14.5 23.5 16.3 C23.5 19.3 18.5 22.8 18.5 22.8 Z" fill="#F4BBC8" stroke="#C9878F" stroke-width="0.9"></path>
+                    </svg>
+                    <svg class="filigree-corner bl" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5 56 C5 24, 10 10, 56 5" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.1" stroke-linecap="round"></path>
+                      <path d="M11 46 C11 26, 17 16, 46 11" fill="none" stroke="#DFC397" stroke-width="1.2" stroke-linecap="round"></path>
+                      <path d="M12 24 C18 24, 24 18, 24 12 C24 20, 30 22, 34 16" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.3" stroke-linecap="round"></path>
+                      <path d="M18.5 22.8 C18.5 22.8 13.5 19.3 13.5 16.3 C13.5 14.5 14.9 13.4 16.4 13.4 C17.4 13.4 18.1 14 18.5 14.8 C18.9 14 19.6 13.4 20.6 13.4 C22.1 13.4 23.5 14.5 23.5 16.3 C23.5 19.3 18.5 22.8 18.5 22.8 Z" fill="#F4BBC8" stroke="#C9878F" stroke-width="0.9"></path>
+                    </svg>
+                    <svg class="filigree-corner br" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5 56 C5 24, 10 10, 56 5" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.1" stroke-linecap="round"></path>
+                      <path d="M11 46 C11 26, 17 16, 46 11" fill="none" stroke="#DFC397" stroke-width="1.2" stroke-linecap="round"></path>
+                      <path d="M12 24 C18 24, 24 18, 24 12 C24 20, 30 22, 34 16" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.3" stroke-linecap="round"></path>
+                      <path d="M18.5 22.8 C18.5 22.8 13.5 19.3 13.5 16.3 C13.5 14.5 14.9 13.4 16.4 13.4 C17.4 13.4 18.1 14 18.5 14.8 C18.9 14 19.6 13.4 20.6 13.4 C22.1 13.4 23.5 14.5 23.5 16.3 C23.5 19.3 18.5 22.8 18.5 22.8 Z" fill="#F4BBC8" stroke="#C9878F" stroke-width="0.9"></path>
+                    </svg>
+                    <!-- Soft Pastel Rose Bouquet Centerpiece Watermark -->
+                    <svg class="bouquet-watermark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="100" cy="100" r="82" fill="none" stroke="#D8B37C" stroke-width="1.4" stroke-dasharray="4 4"></circle>
+                      <ellipse cx="70" cy="116" rx="26" ry="12" transform="rotate(-28 70 116)" fill="#B6CEBC"></ellipse>
+                      <ellipse cx="132" cy="114" rx="26" ry="12" transform="rotate(28 132 114)" fill="#B6CEBC"></ellipse>
+                      <ellipse cx="100" cy="64" rx="14" ry="26" fill="#C4D8C8"></ellipse>
+                      <circle cx="80" cy="94" r="24" fill="#F4B7C5"></circle>
+                      <circle cx="122" cy="94" r="22" fill="#F7C7BE"></circle>
+                      <circle cx="100" cy="108" r="28" fill="#F29EB1"></circle>
+                      <path d="M88 106 C92 94, 112 96, 111 109 C110 120, 91 120, 93 108 C95 101, 105 102, 103 109" fill="none" stroke="#FFFCF8" stroke-width="2.4" stroke-linecap="round"></path>
+                      <path d="M100 136 L100 174 M90 146 Q100 156 110 146" fill="none" stroke="#CFA068" stroke-width="2.6" stroke-linecap="round"></path>
+                    </svg>
+                  </div>
 
-              <!-- SESSION COMPLETE -->
-              <div class="card-face" id="fcCompleteFace" style="text-align:center;justify-content:center;align-items:center;">
-                <div style="font-family:var(--font-mono);font-size:1.3rem;color:var(--accent-rose-deep);">(づ｡◕‿‿◕｡)づ</div>
-                <h2 style="font-family:var(--font-serif);font-size:1.45rem;">Round Complete!</h2>
-                <p style="font-size:0.9rem;color:var(--ink-secondary);" id="fcCompleteSummary"></p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-                  <button class="btn btn-primary" onclick="buildFlashcardSession()">Deal New Deck</button>
-                  <button class="btn" onclick="switchView('desk')">Back to Desk</button>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:2;">
+                    <span class="suit-corner" id="fcSuitBack" style="background:rgba(255,252,248,0.88);padding:3px 9px;border-radius:999px;border:1px solid #DFC397;">SHELF I</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="pill-btn" id="fcBackStarBtn" onclick="event.stopPropagation(); toggleCurrentStar()">[*] Star</button>
+                      <button class="pill-btn" onclick="event.stopPropagation(); showCardFront()">[ Flip to Front ]</button>
+                    </div>
+                  </div>
+
+                  <div class="back-reading-medallion">
+                    <h2 style="font-family:var(--font-serif);font-size:1.38rem;color:#54393F;margin-bottom:8px;" id="fcBackTerm">Term</h2>
+                    <p style="font-size:0.94rem;color:#54393F;margin-bottom:10px;line-height:1.52;" id="fcBackMeaning">Meaning</p>
+                    <div class="prompt-box">
+                      <div class="prompt-box-head">
+                        <span>How to Use in a Prompt</span>
+                        <button class="btn btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="event.stopPropagation(); copyCurrentPrompt()">[ Copy ]</button>
+                      </div>
+                      <div class="prompt-box-text" id="fcBackPrompt">"Prompt"</div>
+                    </div>
+                  </div>
+
+                  <div style="text-align:right;position:relative;z-index:2;">
+                    <span class="suit-corner" id="fcSuitBottom" style="background:rgba(255,252,248,0.86);padding:2px 9px;border-radius:999px;border:1px solid #DFC397;">I</span>
+                  </div>
+                </div>
+
+                <!-- SESSION COMPLETE -->
+                <div class="card-face" id="fcCompleteFace" style="text-align:center;justify-content:center;align-items:center;">
+                  <div style="font-family:var(--font-mono);font-size:1.3rem;color:var(--accent-rose-deep);">(づ｡◕‿‿◕｡)づ</div>
+                  <h2 style="font-family:var(--font-serif);font-size:1.45rem;color:#54393F;">Round Complete!</h2>
+                  <p style="font-size:0.9rem;color:var(--ink-secondary);" id="fcCompleteSummary"></p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-primary" onclick="buildFlashcardSession()">Deal New Deck</button>
+                    <button class="btn" onclick="switchView('desk')">Back to Desk</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1742,7 +2088,52 @@
       [14, "Mutation Testing", "Intentionally injecting tiny bugs to verify your test suite actually catches them.", "\"Run mutation testing on parry window math.\""],
       [14, "Snapshot Testing", "Comparing structured output against an approved baseline to catch accidental drift.", "\"Add a snapshot test for our default LiveConfig table.\""],
       [14, "Telemetry Hook", "Lightweight structured error/timing logging wired early into src/core/.", "\"Log boss wipe timing with a Telemetry Hook.\""],
-      [14, "Socratic Tutor Mode", "Teaching concepts through guided questions instead of dumping black-box code.", "\"Switch to Socratic Tutor Mode to explain Luau metatables.\""]
+      [14, "Socratic Tutor Mode", "Teaching concepts through guided questions instead of dumping black-box code.", "\"Switch to Socratic Tutor Mode to explain Luau metatables.\""],
+      // Synced from Dream Game DICTIONARY.md (appended to preserve blossom_lexicon_v3 IDs)
+      [2,"Human-in-the-Loop (HITL) Co-Creation","A creative workflow where AI produces fast visual breadth and tracks open marks while the Creative Director steers taste with quick visual gestures.","\"Stay in HITL loop: show me rough options to mark up before locking anything.\""],
+      [3,"Repo-Level Instruction File (AGENTS.md)","A special file at the top of the project folder that every AI chat automatically reads the moment it opens.","\"Update AGENTS.md so new department chats follow this rule automatically.\""],
+      [3,"Concurrency Control (Single-Writer Rule)","Making sure two AI departments never edit the exact same live Roblox Studio place or file at the same time and overwrite each other.","\"Enforce Single-Writer integration through Head of Game so departments never clobber Studio.\""],
+      [3,"Phased Milestones","Spinning up only the departments needed for the current stage (Phase 1 Vertical Slice first, Phase 2 systems next) instead of managing 6 half-idle chats on Day 1.","\"Roll out our departments by milestone — launch the Core 3 first.\""],
+      [3,"Design Space Exploration","Deliberately trying meaningfully different ideas across an A/B spread (not tiny tweaks of the same idea) so you discover what truly excites you.","\"Do wide design space exploration — give me 3 very different silhouettes for this giant monster.\""],
+      [3,"Playtest","Actually playing a live prototype in Roblox to feel timing, weight, camera, and fun — because ideas that sound cool on paper often feel totally different in your hands.","\"Put both army command options in a Roblox playtest so I can feel which is smoother.\""],
+      [3,"Feedback Loop","The tight cycle of Build A/B → Creator Tests & Marks Up → Agent Learns & Tweaks → Repeat that turns rough ideas into great games fast.","\"Keep the feedback loop tight — show me rough Option A vs. B before polishing.\""],
+      [3,"Sandbox (Test Arena)","A clean, isolated test room in Roblox (Sandbox_Combat, Sandbox_WorldAI) where a department tests mechanics safely without breaking the main world.","\"Spawn both Option A and Option B giant creatures inside Sandbox_WorldAI.\""],
+      [4,"Perilous / Unparryable Telegraph","A crystal-clear visual flash + distinct audio chime (like Sekiro's red perilous glint) warning the player an incoming attack cannot be parried and must be dodged, jumped, or spaced.","\"Give this boss slam a bright crimson Perilous Telegraph so parry players know to dodge.\""],
+      [5,"Walk / Fly Mode (WASD)","Blender's game-style camera navigation (Walk / Fly (WASD) button in the World & AI tab) that lets you walk through your 3D map with WASD + Mouse just like Roblox.","\"Drop me at eye-level so I can use WASD Walk Mode down the frontier canyon.\""],
+      [6,"DCC Pipeline (Digital Content Creation)","Building 3D models, textures, and landscapes in pro external tools (like Blender, Gaea 2, Material Maker) and exporting cleanly into Roblox via .glb/.fbx or heightmaps.","\"Build this greatsword in our Blender DCC pipeline and pipe the GLB straight into Sandbox_ModelingArt.\""],
+      [6,"SLIM (Cloud Multi-LOD)","Roblox's automatic distant-detail optimizer that keeps far-away castles, mountains, and landmarks crisp on the horizon without tanking frame rates.","\"Enable SLIM on our finished frontier fortress models so players can spot landmarks across the map.\""],
+      [6,"Non-Destructive Modifiers","Reversible Blender effects (Bevel, Smooth, Thickness, Mirror) stacked on a 3D model so you can drag sliders or undo changes anytime without permanently ruining the shape.","\"Keep all guards and armor trims using Non-Destructive Modifiers so I can tweak bevel sharpness easily.\""],
+      [6,"Collection (Option Group)","A named folder inside Blender (Option_A, Option_B...) that groups all parts of one design together so you can solo, compare, mark, or export the whole weapon in one click.","\"Put each new armor silhouette in its own Option_ Collection so my Dream Game gallery buttons switch them automatically.\"*\""],
+      [6,"Double-Diamond Iteration","Repeating two cycles of Diverge → Converge: first fan out wide (6 very different shapes) and pick 1 Winner, then fan out narrow (4 micro-detail tweaks of that winner) and lock 1 Final Champion.","\"Run a Double-Diamond pass on our knight helmet: 6 bold Gen 1 silhouettes, then 4 Gen 2 trim variants from my winner.\""],
+      [6,"Style Calibration Slice (Lookdev Strip)","One small in-engine test strip inside Roblox Studio showing 1 player, 1 weapon, 1 armor piece, 1 prop, and 1 wall under real Roblox lighting so you lock the exact visual feel before building anything else.","\"Build a 3-option Style Calibration Slice in Testing - Modeling & Art so I can pick our exact Roblox feel.\""],
+      [6,"Vertical Slice Asset Queue (Critical Path)","Ordering art strictly by what the player actually sees first in the early-game loop (Minute 0 to First City combat), deferring late-game dragons and exotic weapons until the opening plays and looks cohesive.","\"Stick strictly to our Vertical Slice Asset Queue — finish the Belt Lantern and starter combat pack before touching late-game bosses.\""],
+      [6,"Procedural Primitive Stacking","Trying to sculpt complex 3D art by coding cubes and cylinders in Python — useful only for rough greybox size blocks, bad for real sculpted medieval gear.","\"Stop using Procedural Primitive Stacking for weapons — switch to Concept-First Image-to-3D.\""],
+      [6,"Variant Pool (Modular Cosmetic Pool)","Keeping multiple approved 3D designs (like Gen 2A, Gen 2D, and Gen 3C) sharing the exact same attachment socket (Lantern_BeltHip) so different classes/characters or random player rolls can swap skins seamlessly with zero extra code.","\"Save 2A and 2D into our Lantern Variant Pool so different origins and random drops can roll them later.\""],
+      [7,"Debug Menu (Creator Admin Panel)","The Creator-only in-game control panel ([F2]) for teleporting between worlds, tuning live stats, respawning, and exporting feedback reports.","\"Add a toggle for giant monster aggro range into the Creator Admin Panel.\""],
+      [7,"Telemetry (Structured Logging)","Clean machine-readable logs ([CREATOR_PIN], [CREATOR_CONFIG]) printed automatically to Studio Output so every AI Department Head can read your exact test results without guesswork.","\"Read the [CREATOR_PIN] telemetry from my last playtest and fix every pin tagged Reject.\""],
+      [7,"Superflat Test Plane (Grid-Tiled Gym)","A massive, completely flat Minecraft-Superflat-style world (6,000 × 6,000+ studs) with repeating distance markers so you can test giant monsters, armies, castles, and combat anywhere with endless room.","\"Make each Testing World a 20× Superflat Test Plane so we never run out of space.\""],
+      [7,"Cross-Place Teleport (TeleportService)","Jumping straight between Dream World and any department's separate Testing World sub-place right from the Admin Panel or Hub portals.","\"Wire Cross-Place Teleports into the Admin Panel so I can hop between Testing Worlds.\""],
+      [7,"Art Direction (Visual Cohesion)","Making every surface, font, color palette, lighting setup, and UI border follow one unified visual language so worlds and menus look built by one master studio.","\"Apply our Deepwoken Medieval Art Direction to all three Testing Worlds too.\""],
+      [7,"Marquee Selection (Rubber-Band Box)","Clicking and dragging a selection rectangle on empty canvas space (just like Windows Desktop) to select, move, duplicate, or delete multiple items together at once.","\"Use Marquee Selection on the canvas to drag the whole Souls cluster together.\""],
+      [7,"Work-in-Progress (WIP) Checkpoint","A live progress screenshot or early rough playable build shared while an agent is still working so you can watch and steer direction before time is spent polishing.","\"Send me a WIP Checkpoint screenshot of the greybox parry before adding VFX.\""],
+      [8,"Companion Progression & Paper-Doll Loadout","Full RPG character customization on AI allies — leveling their stats/builds and swapping their weapons, armor, and Mantras just like your own character.","\"Give this companion a Paper-Doll Loadout so I can hand them a greatshield and Flame Mantra.\""],
+      [8,"AI Leash & Active Entity Cap","Technical guardrails that pull lagging companions back near you (Leash) and keep Roblox servers smooth even if a high-capacity player recruits lots of cheap soldiers (Entity Cap).","\"Add a smart AI Leash so companions never get stuck on cliffs during Free-Roam.\""],
+      [10,"Knowledge-Gated Optimization (Training Hotspots)","Hidden world spots and clever tactics players discover to level a specific skill much faster — rewarding game knowledge and making post-Wipe runs exciting.","\"Place two Knowledge-Gated Training Hotspots on the frontier for Strength and Mind.\""],
+      [10,"SL1 / Low-Level Viability (Skill Ceiling)","Tuning combat math so a skilled Level 1 player can legally dodge/parry and defeat any boss (hard, never mathematically impossible), while grinding makes the fight much easier.","\"Verify SL1 Viability on our first boss — never add unfair unavoidable damage.\""],
+      [10,"Core Fundamentals (Design Pillars)","The 3–5 non-negotiable bedrock rules of the game (like death/wipe stakes, combat core loop, and world progression) that every department builds on top of.","\"Let's lock our Core Fundamentals one by one with Progressive Disclosure first.\""],
+      [10,"Escalating Risk-Reward Meter (Corruption Gauge)","A rising danger bar (like Lantern Corruption) that increases tension and unlocks risky dark skill synergy as it climbs, forcing players to decide when to cleanse before a boss.","\"Balance our Corruption Gauge so sitting at 70% feels thrilling before I take a Demon Deal.\""],
+      [10,"Diegetic Recovery Loop (Demon Deals)","Turning death recovery into a fun, story-driven gameplay detour (contracts from The Demon to burn off Corruption) instead of a boring penalty screen or wait timer.","\"Make Demon Deals a tight Diegetic Recovery Loop that feeds directly into our Core Loop.\""],
+      [10,"Modular Contract Pool","Building 5–6 fast, fun, replayable contract templates (Parry Duel, Apex Hunt, Shrine Raid, Weird Errand) that remix existing enemies/places cleanly without Feature Creep.","\"Power Demon Deals with a 5-type Modular Contract Pool instead of 100 repetitive fetch quests.\""],
+      [10,"Auto-Pack & Item Rotation ([R])","Quality-of-life controls inside a Spatial Grid Inventory letting players rotate items while dragging or click 1-button Auto-Pack so looting stays snappy.","\"Include Item Rotation and 1-click Auto-Pack in our Gate 1 Inventory prototype.\""],
+      [10,"Companion-Grade Mount Persistence (Roach Behavior)","Keeping your dismounted mount physically present in the world with personality, quirks, and follow behavior (like Witcher 3's Roach) while still summoning effortlessly like Elden Ring's Torrent.","\"Give our Mounts Roach Behavior — they stay and follow when we dismount, with Witch quality upgrades.\""],
+      [10,"Pickup Grace Timer (Drop Cooldown)","A ~2-second delay after tossing an item on the ground so the player who dropped it doesn't immediately magnet-pull it back before their friend picks it up.","\"Add a 2-second Pickup Grace Timer on dropped items so trading with friends feels smooth.\""],
+      [10,"Equal Participation Split","Automatically giving every participating party member the exact same common loot and equal XP on a kill while keeping rare gear & boss carves physical and team-negotiated.","\"Keep common materials and XP on Equal Participation Split so combat stays fast.\""],
+      [10,"Hover-Preview Affordance (Cost Preview UI)","Highlighting matching colored soul bands and dimming off-color bands to gray inside the vertical Lantern bar when hovering an upgrade button so players instantly see the exact cost before clicking.","\"Build the Hover-Preview Affordance on the vertical Lantern bar so off-color drain is crystal clear.\""],
+      [10,"Archetype-Driven Auto-Leveling","Having Companions earn General + Passive XP and pick their own in-character stat masteries when you click Level Up, keeping them faithful to their story identity without micromanagement bloat.","\"Use Archetype-Driven Auto-Leveling so companions stay in-character while we customize their gear.\""],
+      [10,"Regional Respawn Nodes (Infirmaries)","Placing in-world revival hubs (City Infirmaries / Frontier Healer Outposts) across each mainland region so dying avoids Roblox sub-place loading screens and long empty runbacks.","\"Place Regional Respawn Nodes in each biome so dying near a boss drops us at the closest Infirmary.\""],
+      [10,"Anti-Rat PvP Stakes","Protecting worn crafted gear on normal PvP deaths while dropping carried Tarkov loot and partial currency, so players actually bring their real endgame builds into PvP instead of cheap disposable junk.","\"Keep Anti-Rat PvP Stakes in the Outer Wilds so endgame fights feature real forged builds.\""],
+      [10,"Post-Revive i-Frames (Wake-Up Grace)","A brief ~1.5s invulnerability window + pushback during a stand-up revive animation so a boss combo cannot frame-1 kill and Wipe a player before they regain control.","\"Add 1.5s of Post-Revive i-Frames to the Demon revive animation so bosses can't insta-wipe you.\""],
+      [10,"Demon's Mercy (Beginner Grace Window)","Early-game protection where The Demon offers easy, 0%-scar Corruption cleansing to new characters who do not gamble on On-Spot Revive — expiring permanently as soon as they take their first gamble or clear Act 1.","\"Keep Demon's Mercy active until Act 1 ends or the player triggers their first On-Spot Revive.\""]
     ];
 
     /* ==========================================================================
@@ -2207,9 +2598,80 @@
     function revealDojoAnswer() { if (!dojoAnswered) resolveDojo(false, null); }
 
     /* ==========================================================================
-       6. TAB 3: FLASHCARDS (PLAYING CARDS & TEA BEANS WAGER)
+       6. TAB 3: FLASHCARDS (PASTEL FANNED PLAYING CARDS & TEA BEANS WAGER)
        ========================================================================== */
     let fcQueue = [], fcIndex = 0, fcRevealed = false, fcReverse = false, fcReviewed = 0, fcAgain = 0, activeWager = 0;
+    let fcDealing = false;
+
+    const CARD_TINTS = [
+      "card-tint-blush",
+      "card-tint-sage",
+      "card-tint-powder",
+      "card-tint-lavender",
+      "card-tint-peach",
+      "card-tint-butter"
+    ];
+    const CARD_RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+    const CARD_SUITS = ["heart", "club", "diamond", "spade"];
+
+    function getSuitSvg(suitKey) {
+      if (suitKey === "heart") {
+        return '<svg class="suit-svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2 C8 14.2 1.8 9.8 1.8 5.6 C1.8 3.3 3.6 1.8 5.5 1.8 C6.8 1.8 7.6 2.5 8 3.5 C8.4 2.5 9.2 1.8 10.5 1.8 C12.4 1.8 14.2 3.3 14.2 5.6 C14.2 9.8 8 14.2 8 14.2 Z"/></svg>';
+      }
+      if (suitKey === "diamond") {
+        return '<svg class="suit-svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 L13.8 8 L8 14.8 L2.2 8 Z"/></svg>';
+      }
+      if (suitKey === "club") {
+        return '<svg class="suit-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.6" r="2.7"/><circle cx="4.7" cy="8.8" r="2.6"/><circle cx="11.3" cy="8.8" r="2.6"/><path d="M7.1 8.8 L8.9 8.8 L10.2 14.4 L5.8 14.4 Z"/></svg>';
+      }
+      return '<svg class="suit-svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 C8 1.4 2 6.4 2 9.8 C2 11.7 3.5 12.8 5.2 12.8 C6.3 12.8 7.2 12.2 7.6 11.4 L6.4 14.6 L9.6 14.6 L8.4 11.4 C8.8 12.2 9.7 12.8 10.8 12.8 C12.5 12.8 14 11.7 14 9.8 C14 6.4 8 1.4 8 1.4 Z"/></svg>';
+    }
+
+    function getCardMeta(card, queuePos) {
+      let hash = 0;
+      const key = String(card.id || card.term || queuePos);
+      for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+      const absH = Math.abs(hash);
+      return {
+        tintClass: CARD_TINTS[(queuePos + absH) % CARD_TINTS.length],
+        rank: CARD_RANKS[(queuePos + (card.catId || 1) - 1) % CARD_RANKS.length],
+        suit: CARD_SUITS[(queuePos + (card.catId || 1)) % CARD_SUITS.length]
+      };
+    }
+
+    function renderCornerIndexHtml(rank, suitKey) {
+      return '<span class="card-corner-rank">' + rank + '</span>' + getSuitSvg(suitKey);
+    }
+
+    function renderFannedUnderlay() {
+      const underlay = document.getElementById("fcFanUnderlay");
+      if (!underlay) return;
+      if (fcQueue.length === 0 || fcIndex >= fcQueue.length) {
+        underlay.innerHTML = "";
+        return;
+      }
+      const parts = [];
+      const maxFan = Math.min(4, fcQueue.length - fcIndex - 1);
+      for (let depth = maxFan; depth >= 1; depth--) {
+        const nextIdx = fcIndex + depth;
+        const nextCard = fcQueue[nextIdx];
+        const meta = getCardMeta(nextCard, nextIdx);
+        parts.push(
+          '<div class="fan-ghost-card pastel-card-linen ' + meta.tintClass + '" data-depth="' + depth + '">' +
+            '<div class="fan-edge-index">' + renderCornerIndexHtml(meta.rank, meta.suit) + '</div>' +
+            '<div class="fan-edge-index fan-edge-index-bottom">' + renderCornerIndexHtml(meta.rank, meta.suit) + '</div>' +
+          '</div>'
+        );
+      }
+      underlay.innerHTML = parts.join("");
+    }
+
+    function setActiveCardTint(tintClass) {
+      const cardEl = document.getElementById("fcActiveCard");
+      if (!cardEl) return;
+      CARD_TINTS.forEach(c => cardEl.classList.remove(c));
+      cardEl.classList.add(tintClass);
+    }
 
     function populateSelects() {
       const fcSel = document.getElementById("fcFilterSelect");
@@ -2284,17 +2746,23 @@
       renderFlashcard();
     }
 
-    function renderFlashcard() {
+    function renderFlashcard(animateIn) {
       const front = document.getElementById("fcFrontFace");
       const back = document.getElementById("fcBackFace");
       const comp = document.getElementById("fcCompleteFace");
       const panel = document.getElementById("fcActionPanel");
+      const activeCardEl = document.getElementById("fcActiveCard");
 
       front.classList.remove("active"); back.classList.remove("active");
       comp.classList.remove("active"); panel.classList.remove("visible");
+      if (activeCardEl) {
+        activeCardEl.classList.remove("is-back-shown", "is-dealing-out", "is-dealing-in");
+      }
       fcRevealed = false;
+      renderFannedUnderlay();
 
       if (fcQueue.length === 0 || fcIndex >= fcQueue.length) {
+        setActiveCardTint("card-tint-butter");
         comp.classList.add("active");
         document.getElementById("fcCounter").textContent = fcQueue.length ? "Done!" : "0 cards";
         document.getElementById("fcSessionStats").textContent = "Reviewed: " + fcReviewed + " :: Again: " + fcAgain;
@@ -2305,14 +2773,22 @@
       }
 
       const card = fcQueue[fcIndex], ch = getChapter(card.catId);
+      const meta = getCardMeta(card, fcIndex);
       const st = getMasteryStatus(card.id).toUpperCase();
       const isStar = !!state.starred[card.id];
 
+      setActiveCardTint(meta.tintClass);
+      const cornerHtml = renderCornerIndexHtml(meta.rank, meta.suit);
+      const topIdxEl = document.getElementById("fcFrontIndexTop");
+      const botIdxEl = document.getElementById("fcFrontIndexBottom");
+      if (topIdxEl) topIdxEl.innerHTML = cornerHtml;
+      if (botIdxEl) botIdxEl.innerHTML = cornerHtml;
+
       document.getElementById("fcCounter").textContent = "Card " + (fcIndex + 1) + " of " + fcQueue.length;
       document.getElementById("fcSessionStats").textContent = "Reviewed: " + fcReviewed + " :: Again: " + fcAgain;
-      document.getElementById("fcSuitTop").textContent = ch.suit + " :: SHELF " + ch.roman;
-      document.getElementById("fcSuitBack").textContent = ch.suit + " :: SHELF " + ch.roman;
-      document.getElementById("fcSuitBottom").textContent = "SHELF " + ch.roman + " :: " + ch.suit;
+      document.getElementById("fcSuitTop").textContent = "SHELF " + ch.roman + " :: " + meta.rank;
+      document.getElementById("fcSuitBack").textContent = meta.rank + " :: SHELF " + ch.roman;
+      document.getElementById("fcSuitBottom").textContent = "SHELF " + ch.roman + " :: " + meta.rank;
       document.getElementById("fcFrontMastery").textContent = st;
       document.getElementById("fcFrontMastery").className = "stamp " + (st === "MASTERED" ? "stamp-mast" : (st === "LEARNING" ? "stamp-learn" : "stamp-new"));
 
@@ -2347,18 +2823,26 @@
       document.getElementById("intEasy").textContent = previewSM2(rec, 4).interval + "d";
 
       front.classList.add("active");
+      if (animateIn && activeCardEl) {
+        void activeCardEl.offsetWidth;
+        activeCardEl.classList.add("is-dealing-in");
+      }
     }
 
     function revealCardBack() {
-      if (fcIndex >= fcQueue.length) return;
+      if (fcIndex >= fcQueue.length || fcDealing) return;
       fcRevealed = true;
+      const activeCardEl = document.getElementById("fcActiveCard");
+      if (activeCardEl) activeCardEl.classList.add("is-back-shown");
       document.getElementById("fcFrontFace").classList.remove("active");
       document.getElementById("fcBackFace").classList.add("active");
       document.getElementById("fcActionPanel").classList.add("visible");
     }
     function showCardFront() {
-      if (fcIndex >= fcQueue.length) return;
+      if (fcIndex >= fcQueue.length || fcDealing) return;
       fcRevealed = false;
+      const activeCardEl = document.getElementById("fcActiveCard");
+      if (activeCardEl) activeCardEl.classList.remove("is-back-shown");
       document.getElementById("fcBackFace").classList.remove("active");
       document.getElementById("fcActionPanel").classList.remove("visible");
       document.getElementById("fcFrontFace").classList.add("active");
@@ -2395,6 +2879,7 @@
       saveState();
     }
     function rateCurrentCard(q) {
+      if (fcDealing) return;
       const c = fcQueue[fcIndex]; if (!c) return;
       applySM2(c.id, q);
       fcReviewed += 1;
@@ -2418,7 +2903,19 @@
       }
       saveState(); updateParlorHud();
       fcIndex += 1;
-      renderFlashcard();
+
+      const activeCardEl = document.getElementById("fcActiveCard");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!activeCardEl || reduceMotion) {
+        renderFlashcard(false);
+        return;
+      }
+      fcDealing = true;
+      activeCardEl.classList.add("is-dealing-out");
+      setTimeout(() => {
+        fcDealing = false;
+        renderFlashcard(true);
+      }, 210);
     }
 
     /* ==========================================================================
